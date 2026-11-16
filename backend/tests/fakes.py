@@ -6,6 +6,16 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from typing import Any
 
+from msf_timeline_news.application.timeline import (
+    CountryYearCount,
+    Dimension,
+    FacetValue,
+    MonthCount,
+    NewsCard,
+    NewsCursor,
+    NewsFilters,
+    YearMonth,
+)
 from msf_timeline_news.domain.health import HealthStatus
 from msf_timeline_news.domain.news import (
     Author,
@@ -14,8 +24,10 @@ from msf_timeline_news.domain.news import (
     RelatedNews,
     RelatedNewsSource,
     Tag,
+    TagKind,
 )
 from msf_timeline_news.domain.pages import PageFetchError, PageStatus, StoredPage
+from msf_timeline_news.domain.search import normalize_for_search
 
 FIXED_NOW = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
 
@@ -176,3 +188,99 @@ class InMemoryNewsRepository:
 
     async def get_by_url(self, url: str) -> NewsArticle | None:
         return self.articles.get(url)
+
+
+@dataclass
+class InMemoryNewsQueries:
+    """NewsQueries over in-memory cards, following the filter semantics of the port."""
+
+    cards_: list[NewsCard] = field(default_factory=list)
+    # Editor-picked related URLs of each news URL.
+    links: dict[str, list[str]] = field(default_factory=dict)
+
+    async def cards(
+        self, filters: NewsFilters, *, after: NewsCursor | None, limit: int
+    ) -> list[NewsCard]:
+        matching = sorted(self._matching(filters), key=_card_key, reverse=True)
+        if after is not None:
+            matching = [c for c in matching if _card_key(c) < (after.published_at, after.slug)]
+        return matching[:limit]
+
+    async def cards_by_url(self, urls: Iterable[str]) -> list[NewsCard]:
+        wanted = set(urls)
+        return [card for card in self.cards_ if card.url in wanted]
+
+    async def linking_to(self, url: str) -> list[str]:
+        return [source for source, targets in self.links.items() if url in targets]
+
+    async def published_range(self) -> tuple[YearMonth, YearMonth] | None:
+        if not self.cards_:
+            return None
+        dates = [card.published_at for card in self.cards_]
+        return YearMonth.of(min(dates)), YearMonth.of(max(dates))
+
+    async def monthly_counts(self, filters: NewsFilters) -> list[MonthCount]:
+        counts = Counter(YearMonth.of(card.published_at) for card in self._matching(filters))
+        return [MonthCount(month, count) for month, count in counts.items()]
+
+    async def facet_counts(self, dimension: Dimension, filters: NewsFilters) -> list[FacetValue]:
+        counts: Counter[tuple[str, str, TagKind | None]] = Counter()
+        for card in self._matching(filters):
+            match dimension:
+                case Dimension.COUNTRY:
+                    counts.update((name, name, None) for name in card.countries)
+                case Dimension.CONTEXT:
+                    counts.update((name, name, None) for name in card.contexts)
+                case Dimension.TAG:
+                    counts.update((t.slug, t.name, t.kind) for t in card.tags)
+        return [
+            FacetValue(value=value, label=label, count=count, kind=kind)
+            for (value, label, kind), count in sorted(counts.items(), key=lambda i: (-i[1], i[0]))
+        ]
+
+    async def country_year_counts(self, filters: NewsFilters) -> list[CountryYearCount]:
+        counts = Counter(
+            (country, YearMonth.of(card.published_at).year)
+            for card in self._matching(filters)
+            for country in card.countries
+        )
+        return [CountryYearCount(c, y, n) for (c, y), n in sorted(counts.items())]
+
+    def _matching(self, filters: NewsFilters) -> list[NewsCard]:
+        return [card for card in self.cards_ if _matches(card, filters)]
+
+
+def _card_key(card: NewsCard) -> tuple[datetime, str]:
+    return card.published_at, card.slug
+
+
+def _matches(card: NewsCard, filters: NewsFilters) -> bool:
+    text = normalize_for_search(
+        " ".join([card.title, card.summary or "", *(t.name for t in card.tags)])
+    )
+    since, before = filters.published_since, filters.published_before
+    return (
+        (not filters.countries or bool(filters.countries & set(card.countries)))
+        and (not filters.contexts or bool(filters.contexts & set(card.contexts)))
+        and (not filters.tags or bool(filters.tags & {t.slug for t in card.tags}))
+        and all(term in text for term in filters.search_terms)
+        and (since is None or card.published_at >= since)
+        and (before is None or card.published_at < before)
+        and (filters.is_blog is None or filters.is_blog == card.is_blog_post)
+    )
+
+
+def make_card(slug: str, published_at: datetime, **overrides: Any) -> NewsCard:
+    values: dict[str, Any] = {
+        "slug": slug,
+        "url": f"https://www.msf.es/noticia/{slug}",
+        "title": f"Titular {slug}",
+        "published_at": published_at,
+        "summary": None,
+        "image_url": None,
+        "is_blog_post": False,
+        "countries": (),
+        "contexts": (),
+        "tags": (),
+    }
+    return NewsCard(**(values | overrides))

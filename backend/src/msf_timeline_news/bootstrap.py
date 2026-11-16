@@ -15,6 +15,7 @@ from msf_timeline_news.application.ingestion import (
     ImportPages,
     ParsePages,
 )
+from msf_timeline_news.application.timeline import Timeline
 from msf_timeline_news.config import Settings, get_settings
 from msf_timeline_news.entrypoints import cli
 from msf_timeline_news.entrypoints.api.app import build_api
@@ -25,6 +26,7 @@ from msf_timeline_news.infrastructure.msf_news_parser import ScraplingNewsPagePa
 from msf_timeline_news.infrastructure.msf_sitemap import MsfSitemapNewsUrlSource
 from msf_timeline_news.infrastructure.page_archive import DirectoryPageArchive
 from msf_timeline_news.infrastructure.persistence.engine import create_engine
+from msf_timeline_news.infrastructure.persistence.news_queries import SqlAlchemyNewsQueries
 from msf_timeline_news.infrastructure.persistence.news_repository import PostgresNewsRepository
 from msf_timeline_news.infrastructure.persistence.page_store import PostgresPageStore
 
@@ -35,9 +37,26 @@ _BROWSER_RUN_TIMEOUT_SECONDS = 120
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(level=settings.log_level, json=settings.log_json)
+    # Connections are opened lazily, on the first query.
+    engine = create_engine(settings.database_url)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        yield
+        await engine.dispose()
+
     # Register infrastructure health checks (database, external feeds...) here as they appear.
     get_health = GetHealth(version=settings.version, clock=SystemClock(), checks=())
-    return build_api(title=settings.name, version=settings.version, get_health=get_health)
+    timeline = Timeline.build(
+        queries=SqlAlchemyNewsQueries(engine), news=PostgresNewsRepository(engine)
+    )
+    return build_api(
+        title=settings.name,
+        version=settings.version,
+        get_health=get_health,
+        timeline=timeline,
+        lifespan=lifespan,
+    )
 
 
 @asynccontextmanager

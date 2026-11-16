@@ -4,11 +4,17 @@ import pytest
 from fastapi.testclient import TestClient
 
 from msf_timeline_news.application.get_health import GetHealth
+from msf_timeline_news.application.timeline import Timeline
 from msf_timeline_news.bootstrap import create_app
 from msf_timeline_news.config import Settings
 from msf_timeline_news.domain.health import HealthStatus
 from msf_timeline_news.entrypoints.api.app import build_api
-from tests.fakes import FixedClock, StubHealthCheck
+from tests.fakes import (
+    FixedClock,
+    InMemoryNewsQueries,
+    InMemoryNewsRepository,
+    StubHealthCheck,
+)
 
 
 @pytest.fixture
@@ -34,7 +40,8 @@ def test_health_returns_503_when_a_dependency_is_down() -> None:
         clock=FixedClock(),
         checks=[StubHealthCheck("database", HealthStatus.DOWN)],
     )
-    app = build_api(title="test", version="1.0.0", get_health=get_health)
+    timeline = Timeline.build(queries=InMemoryNewsQueries(), news=InMemoryNewsRepository())
+    app = build_api(title="test", version="1.0.0", get_health=get_health, timeline=timeline)
 
     with TestClient(app) as client:
         response = client.get("/api/health")

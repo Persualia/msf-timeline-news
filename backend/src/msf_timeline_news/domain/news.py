@@ -1,10 +1,44 @@
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+NEWS_URL_PREFIX = "https://www.msf.es/noticia/"
+# Calendar dates (months, years, date filters) are those of the site's audience.
+SITE_TIMEZONE = ZoneInfo("Europe/Madrid")
 
 # Posts of "El blog solidario" (2010-2013) are short teasers that link to the full text on
 # 20minutos.es; the site files them all under this topic.
 BLOG_TAG_URL = "https://www.msf.es/tema/blog-solidario"
+BLOG_TAG_SLUG = "blog-solidario"
+
+# Keywords that name a place but never appear as a country/location in the analytics data, so
+# the name rule in ``TagKind`` cannot detect them. Reviewed by hand over the 320 keywords.
+EXTRA_PLACE_TAGS = frozenset({"Gaza", "Cisjordania", "Darién"})
+
+
+def news_slug(url: str) -> str:
+    """Public identifier of a news item: its URL path after ``/noticia/``."""
+    return url.removeprefix(NEWS_URL_PREFIX).strip("/")
+
+
+def news_url(slug: str) -> str:
+    return NEWS_URL_PREFIX + slug
+
+
+class TagKind(StrEnum):
+    """What a keyword is about. The site mixes all three kinds in one list of keywords.
+
+    Rule: a keyword named like a country/location of the analytics data (``pais_puesto``,
+    which includes regions such as "Mediterráneo") or listed in ``EXTRA_PLACE_TAGS`` is a
+    place; one named like a context (``contexto``) is a context; anything else (campaigns,
+    series, events, diseases outside the context list) is a topic.
+    """
+
+    PLACE = "place"
+    CONTEXT = "context"
+    TOPIC = "topic"
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,6 +55,14 @@ class Tag:
 
     name: str
     url: str
+
+    @property
+    def slug(self) -> str:
+        """``/tema/<slug>`` keeps its slug; ``/taxonomy/term/<n>`` becomes ``term-<n>``."""
+        path = urlsplit(self.url).path.strip("/")
+        if path.startswith("taxonomy/term/"):
+            return "term-" + path.removeprefix("taxonomy/term/")
+        return path.rsplit("/", 1)[-1]
 
 
 class RelatedNewsSource(StrEnum):
@@ -61,6 +103,10 @@ class NewsArticle:
     @property
     def is_blog_post(self) -> bool:
         return any(tag.url == BLOG_TAG_URL for tag in self.tags)
+
+    @property
+    def slug(self) -> str:
+        return news_slug(self.url)
 
 
 class NewsParseError(ValueError):

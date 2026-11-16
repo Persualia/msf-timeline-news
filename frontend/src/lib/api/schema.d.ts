@@ -21,15 +21,159 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List News
+         * @description News cards, newest first, paginated by cursor.
+         */
+        get: operations["list_news_api_news_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/news/histogram": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * News Histogram
+         * @description Matching news per month, with empty months, over the requested dates or the archive.
+         */
+        get: operations["news_histogram_api_news_histogram_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/news/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * News Facets
+         * @description Counts per country, context and tag; each facet ignores its own filter (disjunctive).
+         */
+        get: operations["news_facets_api_news_facets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/news/country-year": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * News Country Year
+         * @description Matching news per country and year (non-zero cells only).
+         */
+        get: operations["news_country_year_api_news_country_year_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/news/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get News
+         * @description A news item with its thread: editor-picked related news in both directions.
+         */
+        get: operations["get_news_api_news__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AuthorResponse */
+        AuthorResponse: {
+            /** Name */
+            name: string;
+            /** Url */
+            url: string | null;
+        };
         /** ComponentHealthResponse */
         ComponentHealthResponse: {
             /** Name */
             name: string;
             status: components["schemas"]["HealthStatus"];
+        };
+        /** CountryYearCountResponse */
+        CountryYearCountResponse: {
+            /** Country */
+            country: string;
+            /** Year */
+            year: number;
+            /** Count */
+            count: number;
+        };
+        /** CountryYearResponse */
+        CountryYearResponse: {
+            /** Cells */
+            cells: components["schemas"]["CountryYearCountResponse"][];
+        };
+        /** FacetValueResponse */
+        FacetValueResponse: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
+            /** Count */
+            count: number;
+        };
+        /** FacetsResponse */
+        FacetsResponse: {
+            /** Countries */
+            countries: components["schemas"]["FacetValueResponse"][];
+            /** Contexts */
+            contexts: components["schemas"]["FacetValueResponse"][];
+            /** Tags */
+            tags: components["schemas"]["TagFacetValueResponse"][];
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -49,6 +193,146 @@ export interface components {
          * @enum {string}
          */
         HealthStatus: "ok" | "down";
+        /** HistogramResponse */
+        HistogramResponse: {
+            /** First */
+            first: string | null;
+            /** Last */
+            last: string | null;
+            /** Total */
+            total: number;
+            /** Buckets */
+            buckets: components["schemas"]["MonthCountResponse"][];
+        };
+        /** MonthCountResponse */
+        MonthCountResponse: {
+            /**
+             * Month
+             * @example 2014-08
+             */
+            month: string;
+            /** Count */
+            count: number;
+        };
+        /** NewsCardResponse */
+        NewsCardResponse: {
+            /** Slug */
+            slug: string;
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            /** Summary */
+            summary: string | null;
+            /** Image Url */
+            image_url: string | null;
+            /** Is Blog Post */
+            is_blog_post: boolean;
+            /** Countries */
+            countries: string[];
+            /** Contexts */
+            contexts: string[];
+            /** Tags */
+            tags: components["schemas"]["TagResponse"][];
+        };
+        /** NewsDetailResponse */
+        NewsDetailResponse: {
+            /** Slug */
+            slug: string;
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            /** Summary */
+            summary: string | null;
+            /** Image Url */
+            image_url: string | null;
+            /** Is Blog Post */
+            is_blog_post: boolean;
+            /** Countries */
+            countries: string[];
+            /** Contexts */
+            contexts: string[];
+            /** Tags */
+            tags: components["schemas"]["TagResponse"][];
+            /** Subtitle */
+            subtitle: string | null;
+            /** Authors */
+            authors: components["schemas"]["AuthorResponse"][];
+            /** Thread */
+            thread: components["schemas"]["ThreadItemResponse"][];
+            /** External Links */
+            external_links: string[];
+        };
+        /** NewsPageResponse */
+        NewsPageResponse: {
+            /** Items */
+            items: components["schemas"]["NewsCardResponse"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /** TagFacetValueResponse */
+        TagFacetValueResponse: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
+            /** Count */
+            count: number;
+            kind: components["schemas"]["TagKind"] | null;
+        };
+        /**
+         * TagKind
+         * @description What a keyword is about. The site mixes all three kinds in one list of keywords.
+         *
+         *     Rule: a keyword named like a country/location of the analytics data (``pais_puesto``,
+         *     which includes regions such as "Mediterráneo") or listed in ``EXTRA_PLACE_TAGS`` is a
+         *     place; one named like a context (``contexto``) is a context; anything else (campaigns,
+         *     series, events, diseases outside the context list) is a topic.
+         * @enum {string}
+         */
+        TagKind: "place" | "context" | "topic";
+        /** TagResponse */
+        TagResponse: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            kind: components["schemas"]["TagKind"];
+        };
+        /** ThreadItemResponse */
+        ThreadItemResponse: {
+            relation: components["schemas"]["ThreadRelation"];
+            news: components["schemas"]["NewsCardResponse"];
+        };
+        /**
+         * ThreadRelation
+         * @enum {string}
+         */
+        ThreadRelation: "links_to" | "linked_from" | "both";
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
     };
     responses: never;
     parameters: never;
@@ -83,6 +367,228 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    list_news_api_news_get: {
+        parameters: {
+            query?: {
+                /** @description ``next_cursor`` of the previous page. */
+                cursor?: string | null;
+                limit?: number;
+                /** @description Repeat to match any of the values (OR). */
+                country?: string[] | null;
+                /** @description Repeat to match any of the values (OR). */
+                context?: string[] | null;
+                /** @description Tag slug; repeat to match any of them (OR). */
+                tag?: string[] | null;
+                /** @description Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored). */
+                q?: string | null;
+                /** @description First publication day (inclusive). */
+                from?: string | null;
+                /** @description Last publication day (inclusive). */
+                to?: string | null;
+                /** @description Only (true) or no (false) 'El blog solidario' posts. */
+                is_blog?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsPageResponse"];
+                };
+            };
+            /** @description Invalid cursor */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    news_histogram_api_news_histogram_get: {
+        parameters: {
+            query?: {
+                /** @description Repeat to match any of the values (OR). */
+                country?: string[] | null;
+                /** @description Repeat to match any of the values (OR). */
+                context?: string[] | null;
+                /** @description Tag slug; repeat to match any of them (OR). */
+                tag?: string[] | null;
+                /** @description Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored). */
+                q?: string | null;
+                /** @description First publication day (inclusive). */
+                from?: string | null;
+                /** @description Last publication day (inclusive). */
+                to?: string | null;
+                /** @description Only (true) or no (false) 'El blog solidario' posts. */
+                is_blog?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistogramResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    news_facets_api_news_facets_get: {
+        parameters: {
+            query?: {
+                /** @description Repeat to match any of the values (OR). */
+                country?: string[] | null;
+                /** @description Repeat to match any of the values (OR). */
+                context?: string[] | null;
+                /** @description Tag slug; repeat to match any of them (OR). */
+                tag?: string[] | null;
+                /** @description Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored). */
+                q?: string | null;
+                /** @description First publication day (inclusive). */
+                from?: string | null;
+                /** @description Last publication day (inclusive). */
+                to?: string | null;
+                /** @description Only (true) or no (false) 'El blog solidario' posts. */
+                is_blog?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacetsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    news_country_year_api_news_country_year_get: {
+        parameters: {
+            query?: {
+                /** @description Repeat to match any of the values (OR). */
+                context?: string[] | null;
+                /** @description Tag slug; repeat to match any of them (OR). */
+                tag?: string[] | null;
+                /** @description Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored). */
+                q?: string | null;
+                /** @description First publication day (inclusive). */
+                from?: string | null;
+                /** @description Last publication day (inclusive). */
+                to?: string | null;
+                /** @description Only (true) or no (false) 'El blog solidario' posts. */
+                is_blog?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountryYearResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_news_api_news__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsDetailResponse"];
+                };
+            };
+            /** @description Unknown news */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

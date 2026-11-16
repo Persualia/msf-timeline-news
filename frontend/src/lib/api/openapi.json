@@ -35,10 +35,781 @@
           }
         }
       }
+    },
+    "/api/news": {
+      "get": {
+        "tags": [
+          "news"
+        ],
+        "summary": "List News",
+        "description": "News cards, newest first, paginated by cursor.",
+        "operationId": "list_news_api_news_get",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "``next_cursor`` of the previous page.",
+              "title": "Cursor"
+            },
+            "description": "``next_cursor`` of the previous page."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat to match any of the values (OR).",
+              "title": "Country"
+            },
+            "description": "Repeat to match any of the values (OR)."
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat to match any of the values (OR).",
+              "title": "Context"
+            },
+            "description": "Repeat to match any of the values (OR)."
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Tag slug; repeat to match any of them (OR).",
+              "title": "Tag"
+            },
+            "description": "Tag slug; repeat to match any of them (OR)."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored).",
+              "title": "Q"
+            },
+            "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored)."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First publication day (inclusive).",
+              "title": "From"
+            },
+            "description": "First publication day (inclusive)."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last publication day (inclusive).",
+              "title": "To"
+            },
+            "description": "Last publication day (inclusive)."
+          },
+          {
+            "name": "is_blog",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only (true) or no (false) 'El blog solidario' posts.",
+              "title": "Is Blog"
+            },
+            "description": "Only (true) or no (false) 'El blog solidario' posts."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid cursor"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/news/histogram": {
+      "get": {
+        "tags": [
+          "news"
+        ],
+        "summary": "News Histogram",
+        "description": "Matching news per month, with empty months, over the requested dates or the archive.",
+        "operationId": "news_histogram_api_news_histogram_get",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat to match any of the values (OR).",
+              "title": "Country"
+            },
+            "description": "Repeat to match any of the values (OR)."
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat to match any of the values (OR).",
+              "title": "Context"
+            },
+            "description": "Repeat to match any of the values (OR)."
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Tag slug; repeat to match any of them (OR).",
+              "title": "Tag"
+            },
+            "description": "Tag slug; repeat to match any of them (OR)."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored).",
+              "title": "Q"
+            },
+            "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored)."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First publication day (inclusive).",
+              "title": "From"
+            },
+            "description": "First publication day (inclusive)."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last publication day (inclusive).",
+              "title": "To"
+            },
+            "description": "Last publication day (inclusive)."
+          },
+          {
+            "name": "is_blog",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only (true) or no (false) 'El blog solidario' posts.",
+              "title": "Is Blog"
+            },
+            "description": "Only (true) or no (false) 'El blog solidario' posts."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistogramResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/news/facets": {
+      "get": {
+        "tags": [
+          "news"
+        ],
+        "summary": "News Facets",
+        "description": "Counts per country, context and tag; each facet ignores its own filter (disjunctive).",
+        "operationId": "news_facets_api_news_facets_get",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat to match any of the values (OR).",
+              "title": "Country"
+            },
+            "description": "Repeat to match any of the values (OR)."
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat to match any of the values (OR).",
+              "title": "Context"
+            },
+            "description": "Repeat to match any of the values (OR)."
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Tag slug; repeat to match any of them (OR).",
+              "title": "Tag"
+            },
+            "description": "Tag slug; repeat to match any of them (OR)."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored).",
+              "title": "Q"
+            },
+            "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored)."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First publication day (inclusive).",
+              "title": "From"
+            },
+            "description": "First publication day (inclusive)."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last publication day (inclusive).",
+              "title": "To"
+            },
+            "description": "Last publication day (inclusive)."
+          },
+          {
+            "name": "is_blog",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only (true) or no (false) 'El blog solidario' posts.",
+              "title": "Is Blog"
+            },
+            "description": "Only (true) or no (false) 'El blog solidario' posts."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacetsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/news/country-year": {
+      "get": {
+        "tags": [
+          "news"
+        ],
+        "summary": "News Country Year",
+        "description": "Matching news per country and year (non-zero cells only).",
+        "operationId": "news_country_year_api_news_country_year_get",
+        "parameters": [
+          {
+            "name": "context",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat to match any of the values (OR).",
+              "title": "Context"
+            },
+            "description": "Repeat to match any of the values (OR)."
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Tag slug; repeat to match any of them (OR).",
+              "title": "Tag"
+            },
+            "description": "Tag slug; repeat to match any of them (OR)."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored).",
+              "title": "Q"
+            },
+            "description": "Words that must all appear in the title, subtitle, summary or tags (case and accents are ignored)."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First publication day (inclusive).",
+              "title": "From"
+            },
+            "description": "First publication day (inclusive)."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last publication day (inclusive).",
+              "title": "To"
+            },
+            "description": "Last publication day (inclusive)."
+          },
+          {
+            "name": "is_blog",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only (true) or no (false) 'El blog solidario' posts.",
+              "title": "Is Blog"
+            },
+            "description": "Only (true) or no (false) 'El blog solidario' posts."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryYearResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/news/{slug}": {
+      "get": {
+        "tags": [
+          "news"
+        ],
+        "summary": "Get News",
+        "description": "A news item with its thread: editor-picked related news in both directions.",
+        "operationId": "get_news_api_news__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsDetailResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown news"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AuthorResponse": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "url"
+        ],
+        "title": "AuthorResponse"
+      },
       "ComponentHealthResponse": {
         "properties": {
           "name": {
@@ -55,6 +826,113 @@
           "status"
         ],
         "title": "ComponentHealthResponse"
+      },
+      "CountryYearCountResponse": {
+        "properties": {
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "country",
+          "year",
+          "count"
+        ],
+        "title": "CountryYearCountResponse"
+      },
+      "CountryYearResponse": {
+        "properties": {
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/CountryYearCountResponse"
+            },
+            "type": "array",
+            "title": "Cells"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cells"
+        ],
+        "title": "CountryYearResponse"
+      },
+      "FacetValueResponse": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "count"
+        ],
+        "title": "FacetValueResponse"
+      },
+      "FacetsResponse": {
+        "properties": {
+          "countries": {
+            "items": {
+              "$ref": "#/components/schemas/FacetValueResponse"
+            },
+            "type": "array",
+            "title": "Countries"
+          },
+          "contexts": {
+            "items": {
+              "$ref": "#/components/schemas/FacetValueResponse"
+            },
+            "type": "array",
+            "title": "Contexts"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagFacetValueResponse"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "countries",
+          "contexts",
+          "tags"
+        ],
+        "title": "FacetsResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
       },
       "HealthResponse": {
         "properties": {
@@ -94,6 +972,431 @@
           "down"
         ],
         "title": "HealthStatus"
+      },
+      "HistogramResponse": {
+        "properties": {
+          "first": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/MonthCountResponse"
+            },
+            "type": "array",
+            "title": "Buckets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first",
+          "last",
+          "total",
+          "buckets"
+        ],
+        "title": "HistogramResponse"
+      },
+      "MonthCountResponse": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month",
+            "examples": [
+              "2014-08"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "count"
+        ],
+        "title": "MonthCountResponse"
+      },
+      "NewsCardResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "is_blog_post": {
+            "type": "boolean",
+            "title": "Is Blog Post"
+          },
+          "countries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Countries"
+          },
+          "contexts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contexts"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagResponse"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "url",
+          "title",
+          "published_at",
+          "summary",
+          "image_url",
+          "is_blog_post",
+          "countries",
+          "contexts",
+          "tags"
+        ],
+        "title": "NewsCardResponse"
+      },
+      "NewsDetailResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "is_blog_post": {
+            "type": "boolean",
+            "title": "Is Blog Post"
+          },
+          "countries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Countries"
+          },
+          "contexts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contexts"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagResponse"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "authors": {
+            "items": {
+              "$ref": "#/components/schemas/AuthorResponse"
+            },
+            "type": "array",
+            "title": "Authors"
+          },
+          "thread": {
+            "items": {
+              "$ref": "#/components/schemas/ThreadItemResponse"
+            },
+            "type": "array",
+            "title": "Thread"
+          },
+          "external_links": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "External Links"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "url",
+          "title",
+          "published_at",
+          "summary",
+          "image_url",
+          "is_blog_post",
+          "countries",
+          "contexts",
+          "tags",
+          "subtitle",
+          "authors",
+          "thread",
+          "external_links"
+        ],
+        "title": "NewsDetailResponse"
+      },
+      "NewsPageResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NewsCardResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "NewsPageResponse"
+      },
+      "TagFacetValueResponse": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "count",
+          "kind"
+        ],
+        "title": "TagFacetValueResponse"
+      },
+      "TagKind": {
+        "type": "string",
+        "enum": [
+          "place",
+          "context",
+          "topic"
+        ],
+        "title": "TagKind",
+        "description": "What a keyword is about. The site mixes all three kinds in one list of keywords.\n\nRule: a keyword named like a country/location of the analytics data (``pais_puesto``,\nwhich includes regions such as \"Mediterr\u00e1neo\") or listed in ``EXTRA_PLACE_TAGS`` is a\nplace; one named like a context (``contexto``) is a context; anything else (campaigns,\nseries, events, diseases outside the context list) is a topic."
+      },
+      "TagResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TagKind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "kind"
+        ],
+        "title": "TagResponse"
+      },
+      "ThreadItemResponse": {
+        "properties": {
+          "relation": {
+            "$ref": "#/components/schemas/ThreadRelation"
+          },
+          "news": {
+            "$ref": "#/components/schemas/NewsCardResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relation",
+          "news"
+        ],
+        "title": "ThreadItemResponse"
+      },
+      "ThreadRelation": {
+        "type": "string",
+        "enum": [
+          "links_to",
+          "linked_from",
+          "both"
+        ],
+        "title": "ThreadRelation"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
       }
     }
   }

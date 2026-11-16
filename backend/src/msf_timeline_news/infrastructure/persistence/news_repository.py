@@ -7,12 +7,14 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from msf_timeline_news.domain.news import (
+    SITE_TIMEZONE,
     Author,
     NewsArticle,
     RelatedNews,
     RelatedNewsSource,
     Tag,
 )
+from msf_timeline_news.domain.search import normalize_for_search
 from msf_timeline_news.infrastructure.persistence.tables import (
     authors,
     contexts,
@@ -21,6 +23,7 @@ from msf_timeline_news.infrastructure.persistence.tables import (
     news_authors,
     news_contexts,
     news_countries,
+    news_related,
     news_tags,
     tags,
 )
@@ -118,6 +121,7 @@ class PostgresNewsRepository:
         self._engine = engine
 
     async def upsert(self, article: NewsArticle) -> None:
+        local_published_at = article.published_at.astimezone(SITE_TIMEZONE)
         values = {
             "url": article.url,
             "title": article.title,
@@ -125,8 +129,10 @@ class PostgresNewsRepository:
             "published_at": article.published_at,
             "summary": article.summary,
             "image_url": article.image_url,
+            "published_year": local_published_at.year,
+            "published_month": local_published_at.month,
             "medical_activities": list(article.medical_activities),
-            "related_news": [asdict(related) for related in article.related_news],
+            "search_text": _search_text(article),
         }
         insert_news = insert(news).values(values)
         upsert = insert_news.on_conflict_do_update(
@@ -138,7 +144,19 @@ class PostgresNewsRepository:
             await _COUNTRIES.replace(conn, news_id, article.countries)
             await _CONTEXTS.replace(conn, news_id, article.contexts)
             await _AUTHORS.replace(conn, news_id, [asdict(author) for author in article.authors])
-            await _TAGS.replace(conn, news_id, [asdict(tag) for tag in article.tags])
+            await _TAGS.replace(
+                conn, news_id, [asdict(tag) | {"slug": tag.slug} for tag in article.tags]
+            )
+            await conn.execute(delete(news_related).where(news_related.c.news_id == news_id))
+            if article.related_news:
+                await conn.execute(
+                    insert(news_related).values(
+                        [
+                            {"news_id": news_id, "position": i} | asdict(related)
+                            for i, related in enumerate(article.related_news)
+                        ]
+                    )
+                )
 
     async def get_by_url(self, url: str) -> NewsArticle | None:
         async with self._engine.connect() as conn:
@@ -160,7 +178,16 @@ class PostgresNewsRepository:
                 contexts=await _CONTEXTS.names(conn, row.id),
                 medical_activities=tuple(row.medical_activities),
                 related_news=tuple(
-                    RelatedNews(url=related["url"], source=RelatedNewsSource(related["source"]))
-                    for related in row.related_news
+                    RelatedNews(url=related.url, source=RelatedNewsSource(related.source))
+                    for related in await conn.execute(
+                        select(news_related.c.url, news_related.c.source)
+                        .where(news_related.c.news_id == row.id)
+                        .order_by(news_related.c.position)
+                    )
                 ),
             )
+
+
+def _search_text(article: NewsArticle) -> str:
+    parts = (article.title, article.subtitle, article.summary, *(t.name for t in article.tags))
+    return normalize_for_search(" ".join(part for part in parts if part))
