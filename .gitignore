@@ -1,0 +1,34 @@
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+.idea/
+*.swp
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+.coverage
+coverage.xml
+htmlcov/
+backend/dist/
+
+# Node / Astro
+node_modules/
+frontend/dist/
+frontend/.astro/
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+*.log
+
+# Raw scraped data (≈3 GB; URLs via `make ingest-discover`, HTML via scripts/browserrun_download.py)
+noticias/*

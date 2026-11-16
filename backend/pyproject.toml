@@ -1,0 +1,108 @@
+[project]
+name = "msf-timeline-news"
+version = "0.1.0"
+description = "MSF timeline news API"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.162.0",
+    "httpx2>=2.16.0",
+    "pydantic-settings>=2.16.2",
+    "scrapling>=0.5.1",
+    "sqlalchemy[asyncio]>=2.1.8",
+    "structlog>=26.1.0",
+    "tenacity>=9.2.1",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+msf-ingest = "msf_timeline_news.bootstrap:run_cli"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.15",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.3",
+    "testcontainers[postgres]>=4.15.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "RUF", "ASYNC", "PT", "C4", "PTH", "TC", "FAST"]
+
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel", "pydantic_settings.BaseSettings"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+asyncio_mode = "auto"
+# One loop for the whole run so the session-scoped database engine can be shared.
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+[tool.coverage.run]
+source = ["msf_timeline_news"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.importlinter]
+root_package = "msf_timeline_news"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Hexagonal layers"
+type = "layers"
+layers = [
+    "msf_timeline_news.bootstrap",
+    "msf_timeline_news.entrypoints | msf_timeline_news.infrastructure",
+    "msf_timeline_news.application",
+    "msf_timeline_news.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core (domain + application) is framework-free"
+type = "forbidden"
+source_modules = ["msf_timeline_news.domain", "msf_timeline_news.application"]
+forbidden_modules = [
+    "msf_timeline_news.config",
+    "fastapi",
+    "starlette",
+    "pydantic",
+    "pydantic_settings",
+    "structlog",
+    "uvicorn",
+    "httpx2",
+    "scrapling",
+    "sqlalchemy",
+    "asyncpg",
+    "alembic",
+    "tenacity",
+]

@@ -1,0 +1,5 @@
+# Peer ranges lag behind majors; both combinations are verified by `make lint` and `make typecheck`.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: "10"
+    openapi-typescript>typescript: "6"

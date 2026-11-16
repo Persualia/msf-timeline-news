@@ -1,0 +1,25 @@
+# Local services. Started by `make db-up` / `make start`.
+name: msf-timeline-news
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-msf}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-msf}
+      POSTGRES_DB: ${POSTGRES_DB:-msf_timeline_news}
+    ports:
+      # Loopback only, and 5433 so it does not clash with a host PostgreSQL on 5432.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      # PostgreSQL 18+ images keep PGDATA in a versioned subdirectory of this path.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
