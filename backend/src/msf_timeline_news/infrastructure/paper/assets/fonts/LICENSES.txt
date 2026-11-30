@@ -1,0 +1,9 @@
+Fonts copied from the @fontsource packages by tools/paper-assets/build-fonts.mjs.
+All of them are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+Manufacturing Consent v1 - Copyright 2019 The Manufacturing Consent Project Authors (https://github.com/googlefonts/manufacturing-consent-font) (OFL-1.1)
+Playfair Display v40 - Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display". PlayfairDisplay-Italic[wght].ttf: Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display". (OFL-1.1)
+Old Standard TT v22 - Copyright 2011 The Old Standard Project Authors (amkryukov@gmail.com) OldStandard-Italic.ttf: Copyright 2011 The Old Standard Project Authors (amkryukov@gmail.com) OldStandard-Bold.ttf: Copyright 2011 The Old Standard Project Authors (amkryukov@gmail.com) (OFL-1.1)
+League Gothic v13 - Copyright 2020 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic) (OFL-1.1)
+Libre Caslon Text v5 - Copyright 2012 The Libre Caslon Text Project Authors (https://github.com/impallari/Libre-Caslon-Text) LibreCaslonText-Italic.ttf: Copyright 2012 The Libre Caslon Text Project Authors (https://github.com/impallari/Libre-Caslon-Text) LibreCaslonText-Bold.ttf: Copyright 2012 The Libre Caslon Text Project Authors (https://github.com/impallari/Libre-Caslon-Text) (OFL-1.1)
+IM Fell English v14 - Google Inc. (OFL-1.1)

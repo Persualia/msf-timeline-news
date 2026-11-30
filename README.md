@@ -1,8 +1,9 @@
 # MSF Timeline News
 
 Monorepo skeleton: a Python API (hexagonal architecture, FastAPI) and an Astro frontend
-(React islands, Tailwind, shadcn/ui). The business domain is not implemented yet; the only
-vertical slice is `GET /api/health` and the page that displays it.
+(React islands, Tailwind, shadcn/ui). It ingests the news of msf.es (metadata only), exposes them
+as a timeline API and composes "MSF Times", the front page of an old daily with the news published
+on a given day of the year (`/tal-dia-como-hoy`).
 
 ## Requirements
 
@@ -41,6 +42,7 @@ make start             # installs what is missing and runs both apps with hot re
 | `make typecheck` | `mypy --strict`, `astro check` |
 | `make build` | Backend wheel (`uv build`) and static frontend (`astro build`) |
 | `make api-types` | Regenerate `frontend/src/lib/api/schema.d.ts` from the backend OpenAPI schema |
+| `make paper-assets` | Regenerate the embedded assets of the front page (fonts, paper texture, locator maps) |
 
 Each target has `-backend` / `-frontend` variants (e.g. `make test-backend`), which CI uses.
 
@@ -62,6 +64,7 @@ frontend/
   src/layouts, src/pages
   src/lib/api              typed API client (openapi-fetch + generated types)
   e2e/                     Playwright smoke tests
+tools/paper-assets         Node scripts behind `make paper-assets`
 .github/workflows          ci.yml (PR/push), cd.yml (images to GHCR; deploy TODO)
 ```
 
@@ -81,6 +84,137 @@ msf.es answers 403 to non-browser clients, so pages are rendered through
    ~5,700 pages take about 20 h; interrupt it any time and run it again to resume.
 3. `parse`: turns stored HTML into `news` (+ normalised `countries` / `contexts`) without
    downloading again.
+
+## Tal día como hoy: the "MSF Times" front page
+
+`/tal-dia-como-hoy?date=YYYY-MM-DD` (frontend) previews the front page of an old-looking daily
+made of the news msf.es published on that day and month, in the year of the edition or earlier.
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/on-this-day?date=YYYY-MM-DD` | JSON: total, news per year, template, sheets and the stories in reading order |
+| `GET /api/on-this-day/paper?date=YYYY-MM-DD&paper=sepia\|white` | The front page as one HTML document |
+
+`date` defaults to today in Europe/Madrid; `paper=white` drops the paper colour and texture to
+save ink.
+
+How it is built (no measuring in a browser, no JavaScript, no LLM/NLP):
+
+- `domain/front_page.py`: `plan_front_page(stories, edition_date)` ranks the stories (round
+  anniversary > photo > editor-picked related news > standfirst length), picks the template for
+  how many there are, assigns each story to a slot (lead, secondaries, thirds, strip, briefs,
+  inside "Hemeroteca" pages) and chooses the headline size from its length. Templates: 0, 1,
+  2-3, 4-6, 7-9, 10-15 (full) and 16-22 (dense: no strip, two blocks of briefs). An inside
+  page only exists with at least 8 stories on it, so from 23 stories on the front page keeps
+  15 and the rest go inside, where the fewer the stories the more of them are illustrated.
+  Every front page also prints an advert (see below), already counted in those capacities.
+- Photos are never cropped nor stretched: a frame always has the proportion of its photo
+  (known per msf.es image style: `wide_card_desktop` 756x472, `landscape_media_desktop`
+  936x600; the portrait `wide` style and unknown ones are not printed). The plan decides which
+  slots carry a photo: the lead (sized by CSS to the room its headline leaves), the first
+  secondary of a 2-3 story page, up to two thirds whose headline is short enough to leave room
+  for text, and the first stories of an inside page. Every other piece prints its locator map.
+  What adapts to the space is the text, cut at a line boundary.
+- Headline, photo, map and "Sigue en msf.es" of every story link to the news item (absolute
+  https URLs), and survive as link annotations in the PDF. `frontend/e2e/paper-pdf.spec.ts`
+  prints sample editions with Chromium and checks the PDF itself: one page per sheet, a link
+  for every anchor at the same place as on screen, and photo frames at their proportion.
+- `application/on_this_day.py`: use cases and ports (`OnThisDayQueries`, `FrontPageRenderer`).
+- `infrastructure/persistence/news_queries.py`: portable SQL over `news.published_month` /
+  `published_day` (precomputed in Europe/Madrid, like `published_year`).
+- `infrastructure/paper/`: Jinja2 renderer (autoescape on). The document is self-contained: CSS,
+  fonts (woff2 as base64, latin + latin-ext, all OFL: see `assets/fonts/LICENSES.txt`), the paper
+  grain and the locator maps (inline SVG) are embedded. The only remote resources are the photos,
+  which stay on msf.es; each one is a CSS background over a reserve (map or ornament), so a photo
+  that does not load leaves a finished page.
+
+### Advert: "Hazte socio/a"
+
+Every edition prints one membership advert of MSF on its front page, set on the grid like a
+story in the sizes of the Spanish press: ink background worn by the paper grain, cream type, the
+red only in the call to action (a printed box with square corners), the paper's own line
+pictograms and no images from msf.es. On white paper it is printed in ink on the paper. Its
+texts are quoted from <https://www.msf.es/que-puedo-hacer-yo/socio> and live only in
+`domain/advert.py` (`ADVERT_COPIES`, seven variants, three of them with a monthly fee; update
+them there if MSF changes its copy or fees). It is never in the top row, and its type is that of
+a secondary story.
+
+| Template (stories) | Formats | Front page holds (before → now) |
+|---|---|---|
+| empty, poster, duo, compact (0-6) | faldón | unchanged |
+| standard (7-9) | robapáginas | 9 → 9 |
+| full (10-15, 23+) | robapáginas (one third fewer) | 16 → 15 |
+| dense (16-22) | robapáginas (one third fewer) | 23 → 22 |
+
+- `faldon`: the band across the foot of the page, under the thick and thin rules, on pages with
+  few stories. `robapaginas`: one column of the middle row, as tall as the row (on a standard
+  page it takes the place of the figures box, which moves down to the strip). Pages with three
+  rows of stories take no faldón: their rows would shrink the lead and lose the hierarchy.
+- A story the advert displaces goes to the briefs or inside, never off the paper.
+- When the last inside page can spare its bottom half without adding a sheet, it prints a
+  second advert there (`media_pagina`), with another variant. At most one advert per page.
+- Format and variant follow from a SHA-256 of the edition date: an edition never changes.
+- Every link of the advert is built by `AdvertTracking.url_for`
+  (`infrastructure/paper/advert_links.py`), from these settings (empty by default: then the link
+  is the bare page, with no UTM tags):
+
+  | Variable | Meaning |
+  |---|---|
+  | `APP_ADVERT_URL` | Destination (default `https://www.msf.es/que-puedo-hacer-yo/socio`); its own query parameters are kept |
+  | `APP_ADVERT_UTM_SOURCE` / `APP_ADVERT_UTM_MEDIUM` / `APP_ADVERT_UTM_CAMPAIGN` | UTM tags; any of them non-empty turns tagging on |
+  | `APP_ADVERT_UTM_MEDIUM_PDF` | `utm_medium` of the server-made PDF (`Medium.PDF`); `APP_ADVERT_UTM_MEDIUM` when empty |
+
+  `utm_content` is set by the system to `<format>-v<variant>` (e.g. `faldon-v2`), only when some
+  tag is configured. The PDF medium applies when the renderer is called with
+  `medium=Medium.PDF`, which the future Gotenberg route will do; printing from the browser
+  ("Imprimir / guardar PDF") is the web document and keeps the web medium.
+
+The sheet is A3 portrait (`@page { size: A3; margin: 0 }`), full bleed, exactly one page for the
+front page plus one per inside page; type sizes stay readable when it is printed on A4 (71 %).
+
+### Embedded assets
+
+`make paper-assets` regenerates `backend/src/msf_timeline_news/infrastructure/paper/assets/` with
+the scripts in `tools/paper-assets/` (deterministic; commit the result):
+
+- `fonts/`: woff2 subsets copied from the `@fontsource/*` packages.
+- `paper-grain.png`: procedural grain tile (seeded PRNG, no third-party artwork).
+- `locator-maps.json`: one orthographic globe per place name of msf.es, from Natural Earth
+  (public domain, via `world-atlas`) with `d3-geo`. Spanish names resolve through
+  `i18n-iso-countries` plus the alias and region tables in `build-maps.mjs`; the names themselves
+  are listed in `place-names.txt` (`SELECT name FROM countries ORDER BY name`). When ingestion
+  brings a new place, add it there (and an alias if the script reports it without map) and
+  regenerate; until then that story prints an ornament instead of a map.
+
+### PDF with Gotenberg (not wired yet)
+
+The HTML is ready for [Gotenberg](https://gotenberg.dev)'s Chromium route. Send the response of
+`/api/on-this-day/paper` as a single file named `index.html`:
+
+```sh
+curl -s "http://127.0.0.1:8000/api/on-this-day/paper?date=2026-11-20" -o index.html
+curl -s http://localhost:3000/forms/chromium/convert/html \
+  -F files=@index.html \
+  -F preferCssPageSize=true -F printBackground=true \
+  -F marginTop=0 -F marginBottom=0 -F marginLeft=0 -F marginRight=0 \
+  -o msf-times.pdf
+```
+
+- `preferCssPageSize=true`: the page size comes from the document's `@page` (A3), not from the
+  `paperWidth`/`paperHeight` defaults (Letter).
+- `printBackground=true`: without it the paper, the rules drawn as backgrounds and the photos
+  (CSS backgrounds) disappear.
+- Margins 0: the sheet is full bleed and carries its own padding.
+- Gotenberg must be able to reach `https://www.msf.es` for the photos and wait for them (see its
+  network-idle / wait options). If msf.es rejects it the page still renders, with maps instead
+  of photos.
+- Alternatively use `/forms/chromium/convert/url` pointing at the endpoint, with the same options.
+
+Where it will plug in: a `PdfRenderer` output port next to `FrontPageRenderer` in
+`application/on_this_day.py` (`async def render(html: str) -> bytes`), a Gotenberg adapter
+(httpx) under `infrastructure/paper/`, wired in `bootstrap.py` where the HTML renderer is, and a
+`GET /api/on-this-day/pdf` route that renders the HTML with `medium=Medium.PDF` (so the advert
+carries the PDF `utm_medium`); the "Generar PDF" button of the page is waiting for it.
 
 ## Docker
 

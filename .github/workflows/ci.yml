@@ -74,6 +74,8 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: make install-backend install-frontend
       - run: pnpm --dir frontend exec playwright install --with-deps chromium
+      # The "on this day" page reads the database (empty here: it prints the no-news edition).
+      - run: make db-up db-migrate
       - run: make test-e2e
       - uses: actions/upload-artifact@v7
         if: failure()

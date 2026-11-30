@@ -15,6 +15,7 @@ from msf_timeline_news.application.ingestion import (
     ImportPages,
     ParsePages,
 )
+from msf_timeline_news.application.on_this_day import OnThisDay
 from msf_timeline_news.application.timeline import Timeline
 from msf_timeline_news.config import Settings, get_settings
 from msf_timeline_news.entrypoints import cli
@@ -25,8 +26,13 @@ from msf_timeline_news.infrastructure.logging import configure_logging
 from msf_timeline_news.infrastructure.msf_news_parser import ScraplingNewsPageParser
 from msf_timeline_news.infrastructure.msf_sitemap import MsfSitemapNewsUrlSource
 from msf_timeline_news.infrastructure.page_archive import DirectoryPageArchive
+from msf_timeline_news.infrastructure.paper.advert_links import AdvertTracking
+from msf_timeline_news.infrastructure.paper.renderer import JinjaFrontPageRenderer
 from msf_timeline_news.infrastructure.persistence.engine import create_engine
-from msf_timeline_news.infrastructure.persistence.news_queries import SqlAlchemyNewsQueries
+from msf_timeline_news.infrastructure.persistence.news_queries import (
+    SqlAlchemyNewsQueries,
+    SqlAlchemyOnThisDayQueries,
+)
 from msf_timeline_news.infrastructure.persistence.news_repository import PostgresNewsRepository
 from msf_timeline_news.infrastructure.persistence.page_store import PostgresPageStore
 
@@ -46,7 +52,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         await engine.dispose()
 
     # Register infrastructure health checks (database, external feeds...) here as they appear.
-    get_health = GetHealth(version=settings.version, clock=SystemClock(), checks=())
+    clock = SystemClock()
+    get_health = GetHealth(version=settings.version, clock=clock, checks=())
     timeline = Timeline.build(
         queries=SqlAlchemyNewsQueries(engine), news=PostgresNewsRepository(engine)
     )
@@ -55,6 +62,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=settings.version,
         get_health=get_health,
         timeline=timeline,
+        # A future PdfRenderer adapter (Gotenberg) is wired here, next to the HTML renderer.
+        on_this_day=OnThisDay.build(
+            queries=SqlAlchemyOnThisDayQueries(engine),
+            renderer=JinjaFrontPageRenderer(
+                tracking=AdvertTracking(
+                    url=settings.advert_url,
+                    source=settings.advert_utm_source,
+                    medium=settings.advert_utm_medium,
+                    campaign=settings.advert_utm_campaign,
+                    pdf_medium=settings.advert_utm_medium_pdf,
+                )
+            ),
+            clock=clock,
+        ),
         lifespan=lifespan,
     )
 

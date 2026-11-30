@@ -7,6 +7,13 @@ interface Props {
 }
 
 const { title, description = "MSF Timeline News" } = Astro.props;
+
+const sections = [
+  { href: "/", label: "Estado" },
+  { href: "/tal-dia-como-hoy", label: "Tal día como hoy" },
+  { href: "/prototipo/index.html", label: "Prototipos" },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <!doctype html>
@@ -28,6 +35,20 @@ const { title, description = "MSF Timeline News" } = Astro.props;
     </script>
   </head>
   <body class="min-h-dvh bg-background font-sans text-foreground antialiased">
+    <header class="border-b">
+      <nav aria-label="Secciones" class="mx-auto flex max-w-5xl items-center gap-1 px-4 py-2">
+        <span class="mr-3 text-sm font-semibold tracking-tight">MSF Timeline News</span>
+        {sections.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={currentPath === href ? "page" : undefined}
+            class="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
     <slot />
   </body>
 </html>

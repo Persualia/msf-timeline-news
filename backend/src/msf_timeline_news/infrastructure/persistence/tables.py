@@ -72,10 +72,11 @@ news = Table(
     Column("title", Text, nullable=False),
     Column("subtitle", Text),
     Column("published_at", DateTime(timezone=True), nullable=False),
-    # Calendar month of publication in the site's timezone, precomputed so grouping by month or
-    # year is plain GROUP BY on any database (no date/timezone functions in queries).
+    # Calendar date of publication in the site's timezone, precomputed so grouping by month or
+    # year and "on this day" lookups are plain SQL on any database (no date/timezone functions).
     Column("published_year", SmallInteger, nullable=False),
     Column("published_month", SmallInteger, nullable=False),
+    Column("published_day", SmallInteger, nullable=False),
     Column("summary", Text),
     Column("image_url", Text),
     # Always "N/D" in the source so far: an array is enough until it needs filtering.
@@ -90,6 +91,8 @@ news = Table(
     Column("search_text", Text, nullable=False, server_default=""),
     # Keyset pagination of the timeline: newest first, ties broken by URL.
     Index("ix_news_published_at_url", "published_at", "url"),
+    # "On this day": every news item of a day of the year, whatever the year.
+    Index("ix_news_published_month_day", "published_month", "published_day"),
 )
 
 # Editor-picked ("manual") and site-computed ("automatic") links to other pages, in page order.

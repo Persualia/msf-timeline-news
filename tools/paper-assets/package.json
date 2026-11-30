@@ -1,0 +1,24 @@
+{
+  "name": "msf-paper-assets",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Regenerates the static assets of the MSF Times front page (fonts, paper texture, locator maps).",
+  "scripts": {
+    "build": "node build-fonts.mjs && node build-texture.mjs && node build-maps.mjs"
+  },
+  "packageManager": "pnpm@12.15.0",
+  "devDependencies": {
+    "@fontsource/im-fell-english": "5.3.0",
+    "@fontsource/league-gothic": "5.3.0",
+    "@fontsource/libre-caslon-text": "5.3.0",
+    "@fontsource/manufacturing-consent": "5.3.0",
+    "@fontsource/old-standard-tt": "5.3.0",
+    "@fontsource/playfair-display": "5.3.0",
+    "d3-geo": "3.1.2",
+    "i18n-iso-countries": "7.14.0",
+    "topojson-client": "3.1.0",
+    "topojson-simplify": "3.0.3",
+    "world-atlas": "2.0.2"
+  }
+}

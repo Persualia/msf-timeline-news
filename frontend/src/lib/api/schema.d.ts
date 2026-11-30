@@ -121,6 +121,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/on-this-day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get On This Day
+         * @description News published on the same day and month as ``date``, that year or earlier.
+         */
+        get: operations["get_on_this_day_api_on_this_day_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/on-this-day/paper": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get On This Day Paper
+         * @description The "MSF Times" front page of ``date`` as one HTML document with everything embedded.
+         */
+        get: operations["get_on_this_day_paper_api_on_this_day_paper_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -281,6 +321,49 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
         };
+        /** OnThisDayResponse */
+        OnThisDayResponse: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Total */
+            total: number;
+            /** Years */
+            years: components["schemas"]["YearCountResponse"][];
+            template: components["schemas"]["Template"];
+            /** Pages */
+            pages: number;
+            /** Stories */
+            stories: components["schemas"]["OnThisDayStoryResponse"][];
+        };
+        /** OnThisDayStoryResponse */
+        OnThisDayStoryResponse: {
+            /** Slug */
+            slug: string;
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /** Year */
+            year: number;
+            /** Years Ago */
+            years_ago: number;
+            /** Place */
+            place: string | null;
+            slot: components["schemas"]["Slot"];
+        };
+        /**
+         * Paper
+         * @enum {string}
+         */
+        Paper: "sepia" | "white";
+        /**
+         * Slot
+         * @enum {string}
+         */
+        Slot: "lead" | "secondary" | "third" | "strip" | "brief" | "archive";
         /** TagFacetValueResponse */
         TagFacetValueResponse: {
             /** Value */
@@ -310,6 +393,12 @@ export interface components {
             name: string;
             kind: components["schemas"]["TagKind"];
         };
+        /**
+         * Template
+         * @description Page layouts, by number of stories.
+         * @enum {string}
+         */
+        Template: "empty" | "poster" | "duo" | "compact" | "standard" | "full";
         /** ThreadItemResponse */
         ThreadItemResponse: {
             relation: components["schemas"]["ThreadRelation"];
@@ -332,6 +421,13 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** YearCountResponse */
+        YearCountResponse: {
+            /** Year */
+            year: number;
+            /** Count */
+            count: number;
         };
     };
     responses: never;
@@ -581,6 +677,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_on_this_day_api_on_this_day_get: {
+        parameters: {
+            query?: {
+                /** @description Edition date; today in Europe/Madrid by default. */
+                date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnThisDayResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_on_this_day_paper_api_on_this_day_paper_get: {
+        parameters: {
+            query?: {
+                /** @description Edition date; today in Europe/Madrid by default. */
+                date?: string | null;
+                /** @description ``white`` drops the paper colour and texture to save ink. */
+                paper?: components["schemas"]["Paper"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Self-contained HTML document (A3 sheets), ready to print. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
+                };
             };
             /** @description Validation Error */
             422: {

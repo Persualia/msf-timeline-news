@@ -6,3 +6,4 @@ test-results/
 src/lib/api/schema.d.ts
 src/lib/api/openapi.json
 src/components/ui/
+public/prototipo/

@@ -16,6 +16,7 @@ from tests.fakes import (
     InMemoryNewsRepository,
     make_article,
     make_card,
+    make_on_this_day,
 )
 
 EBOLA = TagRef(slug="ebola", name="Ébola", kind=TagKind.CONTEXT)
@@ -49,6 +50,7 @@ def client() -> Iterator[TestClient]:
         version="1.0.0",
         get_health=GetHealth(version="1.0.0", clock=FixedClock()),
         timeline=Timeline.build(queries=queries, news=news),
+        on_this_day=make_on_this_day(),
     )
     with TestClient(app) as test_client:
         yield test_client

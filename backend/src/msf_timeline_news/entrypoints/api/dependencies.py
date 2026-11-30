@@ -4,6 +4,7 @@ from typing import Annotated, cast
 from fastapi import Depends, Query, Request
 
 from msf_timeline_news.application.get_health import GetHealth
+from msf_timeline_news.application.on_this_day import OnThisDay
 from msf_timeline_news.application.timeline import NewsFilters, Timeline
 
 
@@ -15,8 +16,13 @@ def get_timeline(request: Request) -> Timeline:
     return cast("Timeline", request.app.state.timeline)
 
 
+def get_on_this_day(request: Request) -> OnThisDay:
+    return cast("OnThisDay", request.app.state.on_this_day)
+
+
 GetHealthDep = Annotated[GetHealth, Depends(get_health_use_case)]
 TimelineDep = Annotated[Timeline, Depends(get_timeline)]
+OnThisDayDep = Annotated[OnThisDay, Depends(get_on_this_day)]
 
 _Values = Annotated[list[str] | None, Query(description="Repeat to match any of the values (OR).")]
 

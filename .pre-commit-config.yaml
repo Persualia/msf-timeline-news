@@ -11,6 +11,8 @@ repos:
       - id: check-json
       - id: check-merge-conflict
       - id: check-added-large-files
+        # The locator maps of the front page (149 globes as SVG paths) weigh ~0.9 MB.
+        args: [--maxkb=1024]
       - id: detect-private-key
 
   - repo: https://github.com/astral-sh/ruff-pre-commit

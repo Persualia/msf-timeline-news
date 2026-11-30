@@ -1,8 +1,9 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Self
 
 from pydantic import BaseModel, Field
 
+from msf_timeline_news.application.on_this_day import Edition
 from msf_timeline_news.application.timeline import (
     Facets,
     FacetValue,
@@ -11,8 +12,9 @@ from msf_timeline_news.application.timeline import (
     NewsDetail,
     ThreadRelation,
 )
+from msf_timeline_news.domain.front_page import PlacedStory, Slot, Template
 from msf_timeline_news.domain.health import HealthReport, HealthStatus
-from msf_timeline_news.domain.news import TagKind
+from msf_timeline_news.domain.news import TagKind, news_slug
 
 
 class ComponentHealthResponse(BaseModel):
@@ -179,4 +181,61 @@ class NewsDetailResponse(NewsCardResponse):
                 for i in detail.thread
             ],
             external_links=list(detail.external_links),
+        )
+
+
+# --- On this day -------------------------------------------------------------------------------
+
+
+class YearCountResponse(BaseModel):
+    year: int
+    count: int
+
+
+class OnThisDayStoryResponse(BaseModel):
+    slug: str
+    url: str
+    title: str
+    year: int
+    years_ago: int
+    # First place of the news item, if any.
+    place: str | None
+    # Where the front page prints it.
+    slot: Slot
+
+    @classmethod
+    def from_placed(cls, placed: PlacedStory) -> Self:
+        story = placed.story
+        return cls(
+            slug=news_slug(story.url),
+            url=story.url,
+            title=story.title,
+            year=story.year,
+            years_ago=placed.years_ago,
+            place=story.place,
+            slot=placed.slot,
+        )
+
+
+class OnThisDayResponse(BaseModel):
+    date: date
+    total: int
+    # Years with news that day, oldest first.
+    years: list[YearCountResponse]
+    template: Template
+    # Sheets of the paper: the front page plus the inside pages of the archive.
+    pages: int
+    # In reading order.
+    stories: list[OnThisDayStoryResponse]
+
+    @classmethod
+    def from_edition(cls, edition: Edition) -> Self:
+        page = edition.front_page
+        return cls(
+            date=edition.date,
+            total=edition.total,
+            years=[YearCountResponse(year=y.year, count=y.count) for y in edition.year_counts],
+            template=page.template,
+            pages=page.page_count,
+            stories=[OnThisDayStoryResponse.from_placed(placed) for placed in page.stories],
         )

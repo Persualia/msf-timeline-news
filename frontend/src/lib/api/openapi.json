@@ -781,6 +781,123 @@
           }
         }
       }
+    },
+    "/api/on-this-day": {
+      "get": {
+        "tags": [
+          "on-this-day"
+        ],
+        "summary": "Get On This Day",
+        "description": "News published on the same day and month as ``date``, that year or earlier.",
+        "operationId": "get_on_this_day_api_on_this_day_get",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Edition date; today in Europe/Madrid by default.",
+              "title": "Date"
+            },
+            "description": "Edition date; today in Europe/Madrid by default."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnThisDayResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/on-this-day/paper": {
+      "get": {
+        "tags": [
+          "on-this-day"
+        ],
+        "summary": "Get On This Day Paper",
+        "description": "The \"MSF Times\" front page of ``date`` as one HTML document with everything embedded.",
+        "operationId": "get_on_this_day_paper_api_on_this_day_paper_get",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Edition date; today in Europe/Madrid by default.",
+              "title": "Date"
+            },
+            "description": "Edition date; today in Europe/Madrid by default."
+          },
+          {
+            "name": "paper",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Paper",
+              "description": "``white`` drops the paper colour and texture to save ink.",
+              "default": "sepia"
+            },
+            "description": "``white`` drops the paper colour and texture to save ink."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Self-contained HTML document (A3 sheets), ready to print.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1267,6 +1384,119 @@
         ],
         "title": "NewsPageResponse"
       },
+      "OnThisDayResponse": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "years": {
+            "items": {
+              "$ref": "#/components/schemas/YearCountResponse"
+            },
+            "type": "array",
+            "title": "Years"
+          },
+          "template": {
+            "$ref": "#/components/schemas/Template"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          },
+          "stories": {
+            "items": {
+              "$ref": "#/components/schemas/OnThisDayStoryResponse"
+            },
+            "type": "array",
+            "title": "Stories"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "total",
+          "years",
+          "template",
+          "pages",
+          "stories"
+        ],
+        "title": "OnThisDayResponse"
+      },
+      "OnThisDayStoryResponse": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "years_ago": {
+            "type": "integer",
+            "title": "Years Ago"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/Slot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "url",
+          "title",
+          "year",
+          "years_ago",
+          "place",
+          "slot"
+        ],
+        "title": "OnThisDayStoryResponse"
+      },
+      "Paper": {
+        "type": "string",
+        "enum": [
+          "sepia",
+          "white"
+        ],
+        "title": "Paper"
+      },
+      "Slot": {
+        "type": "string",
+        "enum": [
+          "lead",
+          "secondary",
+          "third",
+          "strip",
+          "brief",
+          "archive"
+        ],
+        "title": "Slot"
+      },
       "TagFacetValueResponse": {
         "properties": {
           "value": {
@@ -1333,6 +1563,19 @@
         ],
         "title": "TagResponse"
       },
+      "Template": {
+        "type": "string",
+        "enum": [
+          "empty",
+          "poster",
+          "duo",
+          "compact",
+          "standard",
+          "full"
+        ],
+        "title": "Template",
+        "description": "Page layouts, by number of stories."
+      },
       "ThreadItemResponse": {
         "properties": {
           "relation": {
@@ -1397,6 +1640,24 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "YearCountResponse": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year",
+          "count"
+        ],
+        "title": "YearCountResponse"
       }
     }
   }

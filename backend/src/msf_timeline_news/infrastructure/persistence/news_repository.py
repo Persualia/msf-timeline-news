@@ -131,6 +131,7 @@ class PostgresNewsRepository:
             "image_url": article.image_url,
             "published_year": local_published_at.year,
             "published_month": local_published_at.month,
+            "published_day": local_published_at.day,
             "medical_activities": list(article.medical_activities),
             "search_text": _search_text(article),
         }

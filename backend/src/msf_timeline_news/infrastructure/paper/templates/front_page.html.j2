@@ -1,0 +1,414 @@
+{# Front page of "MSF Times". Everything but the photos is embedded: see renderer.py. #}
+
+{% macro arrow() %}
+<svg class="arrow" viewBox="0 0 18 8" aria-hidden="true"><path d="M0 4h16M12.5 1 16.5 4l-4 3"/></svg>
+{%- endmacro %}
+
+{% macro fleuron() %}
+<svg class="fleuron" viewBox="0 0 120 16" aria-hidden="true">
+  <path class="fleuron__line" d="M2 8h38M80 8h38"/>
+  <path class="fleuron__leaf" d="M60 2c4 3 4 9 0 12c-4-3-4-9 0-12zM44 8c4-4 9-4 12 0c-3 4-8 4-12 0zM76 8c-4-4-9-4-12 0c3 4 8 4 12 0z"/>
+</svg>
+{%- endmacro %}
+
+{# The paper's own drawings, one per fee of the advert: line engravings in currentColor, so
+   they print in cream on the dark adverts and in ink on the light ones. #}
+{% macro pictogram(name) %}
+<svg class="pictogram pictogram--{{ name }}" viewBox="0 0 48 48" aria-hidden="true">
+  {% if name == 'serum' %}
+  {# Drip bag: hanger, bag with graduations and fluid level, port and tube. #}
+  <path d="M24 2.5v4.5M20.5 7h7"/>
+  <path d="M15 7h18a3 3 0 0 1 3 3v19a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7V10a3 3 0 0 1 3-3z"/>
+  <path d="M12 20c4-2 8 2 12 0s8-2 12 0"/>
+  <path class="pictogram__hatch" d="M14 26l6-6M14 32l12-12M18 34l12-12M24 34l10-10M30 34l4-4"/>
+  <path d="M30.5 11.5v6M28 13h2.5M28 16h2.5"/>
+  <path d="M21 36h6v4h-6zM24 40v6"/>
+  {% elif name == 'muac' %}
+  {# Arm circumference tape round an upper arm: the band with its scale and the loose end. #}
+  <path d="M13 3c-3 13-3 29 0 42M33 3c3 13 3 29 0 42"/>
+  <path d="M10.6 19c8.5 3.4 16.3 3.4 24.8 0M10.6 28c8.5 3.4 16.3 3.4 24.8 0"/>
+  <path d="M15 21.6v3M19 22.5v4.4M23 22.8v3M27 22.5v4.4M31 21.6v3"/>
+  <path d="M35.4 21.5l9.6 11.5-4 3.4-9.4-10.6"/>
+  <path class="pictogram__hatch" d="M39.6 28.6l1.8-1.5M42 31.5l1.8-1.5M37.2 25.7l1.8-1.5"/>
+  {% else %}
+  {# Pill bottle with its cap and label, and a capsule beside it. #}
+  <path d="M8 4h20v7H8z"/>
+  <path d="M10 11v1.5a4 4 0 0 1-2 3.4v24.1a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V15.9a4 4 0 0 1-2-3.4V11"/>
+  <path d="M8 21h20v13H8"/>
+  <path d="M18 24.5v6M15 27.5h6"/>
+  <path class="pictogram__hatch" d="M12 4v7M16 4v7M20 4v7M24 4v7"/>
+  <path d="M33.2 31.8l7-7a4 4 0 0 1 5.6 5.6l-7 7a4 4 0 0 1-5.6-5.6z"/>
+  <path d="M36.7 28.3l5.6 5.6"/>
+  {% endif %}
+</svg>
+{%- endmacro %}
+
+{# The membership advert, set on the grid like a story: ink background, cream type, the red
+   only in the call to action. Its links come from advert_view (campaign tags); the address is
+   printed too, for those who read the paper on paper. #}
+{% macro advert(ad) %}
+{% set c = ad.copy %}
+{% set v = advert_view(ad) %}
+<aside class="advert advert--{{ ad.format }}{{ ' advert--fee' if c.fee }}" aria-label="Anuncio">
+  {% if c.fee %}
+  <p class="advert__fee">{{ pictogram(c.fee.pictogram) }}<span class="advert__amount"><strong>{{ c.fee.euros }}&nbsp;€</strong><small>al mes</small></span></p>
+  {% endif %}
+  <p class="advert__headline hl-{{ v.level }}"><a href="{{ v.url }}">{{ c.headline }}</a></p>
+  {% if c.text %}
+  <p class="advert__text">{{ c.text }}</p>
+  {% endif %}
+  {% if ad.format != 'faldon' %}{{ fleuron() }}{% endif %}
+  <div class="advert__action">
+    <p class="advert__cta"><a href="{{ v.url }}">{{ call_to_action }}{{ arrow() }}</a></p>
+    <p class="advert__address">{{ advert_address }}</p>
+  </div>
+</aside>
+{%- endmacro %}
+
+{# Globe centred on the place. With ``url`` it links to the news item, like its headline. #}
+{% macro locator(map, place, url=none) %}
+{% if url %}<a class="map-link" href="{{ url }}" aria-label="Mapa de situación: {{ place }}">{% endif %}
+<svg class="map" viewBox="0 0 {{ map_view }} {{ map_view }}"{% if not url %} role="img" aria-label="Mapa de situación: {{ place }}"{% endif %}>
+  <circle class="map__sea" cx="{{ map_view / 2 }}" cy="{{ map_view / 2 }}" r="{{ map_radius }}"/>
+  <path class="map__graticule" d="{{ map.graticule }}"/>
+  <path class="map__land" d="{{ map.land }}"/>
+  {% if map.country %}
+  <path class="map__country" d="{{ map.country }}"/>
+  {% endif %}
+  {% if map.marker %}
+  <circle class="map__marker" cx="{{ map_view / 2 }}" cy="{{ map_view / 2 }}" r="13"/>
+  {% endif %}
+  <circle class="map__rim" cx="{{ map_view / 2 }}" cy="{{ map_view / 2 }}" r="{{ map_radius }}"/>
+</svg>
+{% if url %}</a>{% endif %}
+{%- endmacro %}
+
+{% macro headline(p) %}
+<h2 class="headline hl-{{ p.headline_level }}"><a href="{{ p.story.url }}">{{ p.story.title }}</a></h2>
+{%- endmacro %}
+
+{% macro dateline(p) %}
+<p class="dateline">
+  {% if p.story.place %}<span class="place">{{ p.story.place }}</span>{% endif %}
+  <span class="age">{{ p.age_label }}</span>
+  <span class="year">{{ p.story.year }}</span>
+</p>
+{%- endmacro %}
+
+{# The frame has the proportion of the photo, which is printed whole (never cropped) as a CSS
+   background over a reserve (map or ornament): a photo that fails to load leaves a
+   finished-looking panel instead of a broken image. The frame links to the news item. #}
+{% macro photo(p, v) %}
+<figure class="photo">
+  <a class="photo__frame" href="{{ p.story.url }}" aria-label="Fotografía: {{ p.story.title }}" style="aspect-ratio:{{ v.photo_shape[0] }}/{{ v.photo_shape[1] }}">
+    <span class="photo__reserve">
+      {% if v.map %}{{ locator(v.map, p.story.place) }}{% else %}{{ fleuron() }}{% endif %}
+    </span>
+    <span class="photo__img" style="background-image:url('{{ v.photo_url }}')"></span>
+  </a>
+  <figcaption>{% if p.story.place %}{{ p.story.place }}, {% endif %}{{ p.story.year }}. <span class="credit">Foto: msf.es</span></figcaption>
+</figure>
+{%- endmacro %}
+
+{% macro jump(p) %}
+<p class="jump"><a href="{{ p.story.url }}">Sigue en msf.es {{ arrow() }}</a></p>
+{%- endmacro %}
+
+{% macro lead_story(p) %}
+{% set v = view(p) %}
+{% set s = p.story %}
+<article class="story story--lead">
+  {% if v.kicker %}<p class="kicker">{{ v.kicker }}</p>{% endif %}
+  {{ headline(p) }}
+  {# --photo-ratio lets the stylesheet size the photo to the height the headline leaves. #}
+  <div class="lead__grid"{% if v.photo_url %} style="--photo-ratio:{{ (v.photo_shape[0] / v.photo_shape[1]) | round(4) }}"{% endif %}>
+    {% if v.photo_url %}
+    <div class="lead__main">{{ photo(p, v) }}</div>
+    {% elif v.map %}
+    <div class="lead__main lead__main--plate"><figure class="plate">{{ locator(v.map, s.place, s.url) }}</figure></div>
+    {% endif %}
+    <div class="lead__side">
+      <div class="lead__where">
+        {{ dateline(p) }}
+        {% if v.map and v.photo_url %}
+        <figure class="lead__map">{{ locator(v.map, s.place, s.url) }}</figure>
+        {% endif %}
+      </div>
+      <div class="copy">
+        {% if s.standfirst %}<p class="standfirst dropcap">{{ s.standfirst }}</p>{% endif %}
+        {% if s.body %}<p class="body">{{ s.body }}</p>{% endif %}
+      </div>
+      {% if not v.map %}{{ fleuron() }}{% endif %}
+      {{ jump(p) }}
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{# ``roomy``: the slot is tall enough to print the map as an illustration instead of an inset. #}
+{% macro story(p, roomy=false) %}
+{% set v = view(p) %}
+{% set s = p.story %}
+{% set plate = v.map and not v.photo_url and (roomy or p.slot == 'third') %}
+<article class="story story--{{ p.slot }}{{ ' has-photo' if v.photo_url }}">
+  {% if v.kicker %}<p class="kicker">{{ v.kicker }}</p>{% endif %}
+  {{ headline(p) }}
+  {{ dateline(p) }}
+  {% if v.photo_url %}
+  {{ photo(p, v) }}
+  {% elif plate %}
+  <figure class="plate">{{ locator(v.map, s.place, s.url) }}</figure>
+  {% endif %}
+  <div class="copy">
+    {% if v.map and not plate %}
+    <figure class="inset">{{ locator(v.map, s.place, s.url) }}</figure>
+    {% endif %}
+    {% if s.standfirst %}<p class="standfirst">{{ s.standfirst }}</p>{% endif %}
+    {% if s.body %}<p class="body">{{ s.body }}</p>{% endif %}
+  </div>
+  {# The strip is too short for the ornament, but every story keeps its way to msf.es. #}
+  {% if not v.map and p.slot != 'strip' %}{{ fleuron() }}{% endif %}
+  {{ jump(p) }}
+</article>
+{%- endmacro %}
+
+{% macro archive_story(p) %}
+{% set v = view(p) %}
+{% set s = p.story %}
+<article class="archive__item">
+  {{ dateline(p) }}
+  <h3 class="archive__headline hl-{{ p.headline_level }}"><a href="{{ s.url }}">{{ s.title }}</a></h3>
+  {% if v.photo_url %}
+  {{ photo(p, v) }}
+  {% elif v.map and p.illustrated %}
+  <figure class="plate">{{ locator(v.map, s.place, s.url) }}</figure>
+  {% endif %}
+  <div class="archive__text">
+    {% if v.map and not p.illustrated %}
+    <figure class="inset">{{ locator(v.map, s.place, s.url) }}</figure>
+    {% endif %}
+    {% if s.standfirst %}<p class="standfirst">{{ s.standfirst }}</p>{% endif %}
+    {% if s.body %}<p class="body">{{ s.body }}</p>{% endif %}
+  </div>
+  {{ jump(p) }}
+</article>
+{%- endmacro %}
+
+{% macro figures() %}
+<aside class="box figures">
+  <h3 class="box__title">La hemeroteca en cifras</h3>
+  <p class="figures__total">
+    <strong>{{ edition.total }}</strong>
+    <span>{{ 'noticia' if edition.total == 1 else 'noticias' }} un {{ day_and_month(day) }}<br>en {{ plural(edition.year_counts | length, 'año', 'años distintos') }}</span>
+  </p>
+  <div class="bars" role="img" aria-label="Noticias publicadas cada {{ day_and_month(day) }}, por año">
+    {% for bar in bars %}
+    <div class="bar">
+      <span class="bar__count">{{ bar.count or '' }}</span>
+      <span class="bar__fill" style="height:{{ (100 * bar.count / max_count) | round(1) if max_count else 0 }}%"></span>
+      <span class="bar__year">{{ '%02d' | format(bar.year % 100) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="box__note">Noticias de msf.es por año de publicación, {{ bars[0].year }}–{{ bars[-1].year }}.</p>
+</aside>
+{%- endmacro %}
+
+{% macro about() %}
+<aside class="box about">
+  <h3 class="box__title">Sobre esta edición</h3>
+  <p><em>MSF Times</em> se compone sola, cada día, con lo que msf.es publicó tal día como hoy en otros años. No añade ni una coma: titulares y entradillas son los originales.</p>
+  <p>Cada titular enlaza a su noticia completa en msf.es.</p>
+  {{ fleuron() }}
+</aside>
+{%- endmacro %}
+
+{% macro brief_list(items) %}
+<ul class="briefs__list">
+  {% for p in items %}
+  <li class="brief">
+    <span class="brief__year">{{ p.story.year }}</span>
+    <a class="brief__title" href="{{ p.story.url }}">{{ p.story.title }}</a>
+    {# Place and arrow share the last line, so a brief is no taller than without the link. #}
+    <div class="brief__foot">
+      {% if p.story.place %}<span class="brief__place">{{ p.story.place }}</span>{% endif %}
+      <a class="brief__jump" href="{{ p.story.url }}" aria-label="Sigue en msf.es: {{ p.story.title }}">{{ arrow() }}</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro masthead() %}
+<header class="masthead">
+  <div class="masthead__top">
+    <div class="ear">
+      <span class="ear__label">Tal día como hoy</span>
+      <span class="ear__value">{{ day_and_month(day) }}</span>
+      <span class="ear__note">en la hemeroteca de msf.es</span>
+    </div>
+    <h1 class="nameplate">MSF Times</h1>
+    <div class="ear">
+      {% if edition.total %}
+      <span class="ear__label">En este número</span>
+      <span class="ear__value">{{ plural(edition.total, 'noticia', 'noticias') }}</span>
+      <span class="ear__note">{{ 'de ' if edition.year_counts | length == 1 else 'entre ' }}{{ story_years.replace('–', ' y ') }}</span>
+      {% else %}
+      <span class="ear__label">En este número</span>
+      <span class="ear__value">Ninguna noticia</span>
+      <span class="ear__note">y no es una errata</span>
+      {% endif %}
+    </div>
+  </div>
+  <p class="motto">«Las noticias de ayer, puntuales como si fueran de hoy»</p>
+  <div class="databar">
+    <div class="databar__inner">
+      <span>{{ long_date | capitalize }}</span>
+      <span>Núm. {{ issue_number }}</span>
+      <span>Hemeroteca {{ archive_years }}</span>
+      <span>Ejemplar gratuito</span>
+    </div>
+  </div>
+</header>
+{%- endmacro %}
+
+{% macro colophon(number) %}
+<footer class="colophon">
+  <span>MSF Times · {{ day_and_month(day) }} de {{ day.year }}</span>
+  <span>Compuesto automáticamente con la hemeroteca de msf.es · Mapas: Natural Earth · Fotografías: msf.es</span>
+  <span>Página {{ number }} de {{ page.page_count }}</span>
+</footer>
+{%- endmacro %}
+
+<!doctype html>
+<html lang="es" class="paper-{{ paper }}">
+<head>
+<meta charset="utf-8">
+<!-- Wider than the sheet (297 mm): phones show the whole page instead of a corner of it. -->
+<meta name="viewport" content="width=1180">
+<title>MSF Times · {{ long_date }}</title>
+{# Embedded by default; linked from the shared files when the renderer has an assets URL. #}
+{% if embedded %}
+<style>{{ fonts_css }}</style>
+{% else %}
+<link rel="stylesheet" href="{{ fonts_css }}">
+{% endif %}
+{% if grain %}
+<style>:root{--grain:url("{{ grain }}")}</style>
+{% endif %}
+{% if embedded %}
+<style>
+{{ css }}
+</style>
+{% else %}
+<link rel="stylesheet" href="{{ css }}">
+{% endif %}
+</head>
+<body>
+<main class="sheet sheet--front">
+  {{ masthead() }}
+  {% if page.template == 'empty' %}
+  <div class="front front--empty">
+    <article class="notice">
+      {{ fleuron() }}
+      <p class="kicker">Última hora de hace años</p>
+      <h2 class="notice__headline">Hoy no hay noticias, y eso también es noticia</h2>
+      <p class="notice__standfirst">Por más que la redacción ha revuelto la hemeroteca, msf.es no publicó nada un {{ day_and_month(day) }}{% if edition.archive_first_year %} entre {{ archive_years.replace('–', ' y ') }}{% endif %}. Pasa muy pocos días al año.</p>
+      {% if edition.nearby_days %}
+      <div class="box nearby">
+        <h3 class="box__title">Mientras tanto, en los días vecinos</h3>
+        <ul class="nearby__list">
+          {% for item in edition.nearby_days %}
+          <li><span>{{ day_and_month(item.day) }}</span><strong>{{ plural(item.count, 'noticia', 'noticias') if item.count else 'ninguna' }}</strong></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      <p class="notice__closing">Vuelva usted mañana.</p>
+      {{ fleuron() }}
+    </article>
+  </div>
+  {% else %}
+  <div class="front front--{{ page.template }} front--{{ page.advert.format }}">
+    {{ lead_story(page.lead) }}
+    <div class="rail rail--secondaries">
+      {% for p in page.secondaries %}
+      {{ story(p, roomy=page.template in ('duo', 'compact')) }}
+      {% endfor %}
+      {% if page.template == 'poster' %}
+      {{ figures() }}
+      {{ about() }}
+      {% endif %}
+    </div>
+    {% if page.template == 'duo' %}
+    <div class="band band--boxes">
+      {{ figures() }}
+      {{ about() }}
+    </div>
+    {% endif %}
+    {% if page.thirds %}
+    <div class="band band--thirds">
+      {% for p in page.thirds %}
+      {{ story(p) }}
+      {% endfor %}
+      {% if page.advert.format == 'robapaginas' %}
+      {{ advert(page.advert) }}
+      {% elif page.template not in ('full', 'dense') %}
+      {{ figures() }}
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if page.strip %}
+    <div class="band band--strip">
+      {% for p in page.strip %}
+      {{ story(p) }}
+      {% endfor %}
+      {# The figures box gives its column of the thirds to the robapáginas. #}
+      {% if page.template == 'full' or page.advert.format == 'robapaginas' %}
+      {{ figures() }}
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if page.briefs %}
+    <section class="rail rail--briefs">
+      <h3 class="label">Breves</h3>
+      {{ brief_list(page.briefs) }}
+    </section>
+    {% endif %}
+    {% if page.more_briefs %}
+    <div class="band band--briefs">
+      <section class="more-briefs">
+        <h3 class="label">Más breves</h3>
+        {{ brief_list(page.more_briefs) }}
+      </section>
+      {{ figures() }}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if page.advert.format == 'faldon' %}
+  {# Under the double rule of the paper, like the foot of the page it is. #}
+  <div class="foot">{{ advert(page.advert) }}</div>
+  {% endif %}
+  {{ colophon(1) }}
+</main>
+{% for stories in page.archive_pages %}
+<section class="sheet sheet--archive">
+  <header class="running-head">
+    <span class="running-head__name">MSF Times</span>
+    <h2 class="running-head__title">Hemeroteca</h2>
+    <span class="running-head__date">Más noticias de un {{ day_and_month(day) }}</span>
+  </header>
+  <div class="archive">
+    {% for p in stories %}
+    {{ archive_story(p) }}
+    {% endfor %}
+  </div>
+  {% if loop.last and page.inside_advert %}
+  <div class="foot foot--half">{{ advert(page.inside_advert) }}</div>
+  {% endif %}
+  {{ colophon(loop.index + 1) }}
+</section>
+{% endfor %}
+</body>
+</html>

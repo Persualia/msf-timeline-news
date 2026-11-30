@@ -168,6 +168,11 @@ api-types: ## Regenerate frontend API types from the backend OpenAPI schema
 	$(UV) run python -c "import json; from msf_timeline_news.bootstrap import create_app; print(json.dumps(create_app().openapi(), indent=2))" > $(FRONTEND_DIR)/src/lib/api/openapi.json
 	$(PNPM) api:types
 
+.PHONY: paper-assets
+paper-assets: ## Regenerate the embedded assets of the MSF Times front page (fonts, texture, maps)
+	pnpm --dir tools/paper-assets install --frozen-lockfile
+	pnpm --dir tools/paper-assets build
+
 .PHONY: clean
 clean: ## Remove build artifacts and caches
 	rm -rf $(BACKEND_DIR)/dist $(BACKEND_DIR)/.pytest_cache $(BACKEND_DIR)/.mypy_cache $(BACKEND_DIR)/.ruff_cache $(BACKEND_DIR)/coverage.xml $(BACKEND_DIR)/.coverage

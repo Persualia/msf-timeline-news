@@ -32,3 +32,6 @@ frontend/blob-report/
 
 # Raw scraped data (≈3 GB; URLs via `make ingest-discover`, HTML via scripts/browserrun_download.py)
 noticias/*
+
+# Local copy of the prototype artifact (generated: tools/artifact-msf-times)
+frontend/public/prototipo/

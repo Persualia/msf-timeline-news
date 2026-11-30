@@ -1,0 +1,21 @@
+---
+import OnThisDay from "@/components/on-this-day/OnThisDay";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Tal día como hoy · MSF Timeline News"
+  description="La portada de MSF Times: las noticias que msf.es publicó tal día como hoy en otros años."
+>
+  <main class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight">Tal día como hoy</h1>
+      <p class="mt-1 text-sm text-muted-foreground">
+        La portada de <em>MSF Times</em>: lo que msf.es publicó este mismo día en otros años,
+        compuesto como un diario antiguo.
+      </p>
+    </header>
+    <!-- The whole page is this island and it reads the date from the URL: hydrate right away. -->
+    <OnThisDay client:only="react" />
+  </main>
+</BaseLayout>

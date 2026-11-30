@@ -1,11 +1,12 @@
 """In-memory test doubles for the application ports."""
 
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from typing import Any
 
+from msf_timeline_news.application.on_this_day import Edition, Medium, MonthDay, OnThisDay, Paper
 from msf_timeline_news.application.timeline import (
     CountryYearCount,
     Dimension,
@@ -16,6 +17,7 @@ from msf_timeline_news.application.timeline import (
     NewsFilters,
     YearMonth,
 )
+from msf_timeline_news.domain.front_page import Story
 from msf_timeline_news.domain.health import HealthStatus
 from msf_timeline_news.domain.news import (
     Author,
@@ -284,3 +286,54 @@ def make_card(slug: str, published_at: datetime, **overrides: Any) -> NewsCard:
         "tags": (),
     }
     return NewsCard(**(values | overrides))
+
+
+def make_story(slug: str, year: int, *, month: int = 11, day: int = 20, **overrides: Any) -> Story:
+    values: dict[str, Any] = {
+        "url": f"https://www.msf.es/noticia/{slug}",
+        "title": f"Titular {slug}",
+        "subtitle": None,
+        "summary": None,
+        "published_at": datetime(year, month, day, 12, tzinfo=UTC),
+        "image_url": None,
+        "countries": (),
+        "contexts": (),
+        "related_count": 0,
+    }
+    return Story(**(values | overrides))
+
+
+@dataclass
+class InMemoryOnThisDayQueries:
+    stories: list[Story] = field(default_factory=list)
+
+    async def stories_on(self, day: MonthDay, *, up_to_year: int) -> list[Story]:
+        return [
+            story
+            for story in self.stories
+            if MonthDay.of(story.published_at) == day and story.year <= up_to_year
+        ]
+
+    async def story_counts(
+        self, days: Sequence[MonthDay], *, up_to_year: int
+    ) -> dict[MonthDay, int]:
+        counts = Counter(
+            MonthDay.of(story.published_at) for story in self.stories if story.year <= up_to_year
+        )
+        return {day: counts[day] for day in days if counts[day]}
+
+    async def first_year(self) -> int | None:
+        return min((story.year for story in self.stories), default=None)
+
+
+class StubFrontPageRenderer:
+    def render(self, edition: Edition, *, paper: Paper, medium: Medium = Medium.WEB) -> str:
+        return f"<html>{edition.date} {paper} {medium} {edition.total}</html>"
+
+
+def make_on_this_day(stories: Iterable[Story] = (), now: datetime = FIXED_NOW) -> OnThisDay:
+    return OnThisDay.build(
+        queries=InMemoryOnThisDayQueries(list(stories)),
+        renderer=StubFrontPageRenderer(),
+        clock=FixedClock(now),
+    )

@@ -14,6 +14,7 @@ from tests.fakes import (
     InMemoryNewsQueries,
     InMemoryNewsRepository,
     StubHealthCheck,
+    make_on_this_day,
 )
 
 
@@ -41,7 +42,13 @@ def test_health_returns_503_when_a_dependency_is_down() -> None:
         checks=[StubHealthCheck("database", HealthStatus.DOWN)],
     )
     timeline = Timeline.build(queries=InMemoryNewsQueries(), news=InMemoryNewsRepository())
-    app = build_api(title="test", version="1.0.0", get_health=get_health, timeline=timeline)
+    app = build_api(
+        title="test",
+        version="1.0.0",
+        get_health=get_health,
+        timeline=timeline,
+        on_this_day=make_on_this_day(),
+    )
 
     with TestClient(app) as client:
         response = client.get("/api/health")

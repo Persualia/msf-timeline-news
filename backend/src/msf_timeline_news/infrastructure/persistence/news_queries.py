@@ -1,8 +1,10 @@
-"""NewsQueries over the relational schema, in portable SQLAlchemy Core.
+"""Read queries (NewsQueries, OnThisDayQueries) over the relational schema, in portable
+SQLAlchemy Core.
 
 Only standard SQL is used (joins, IN/EXISTS subqueries, GROUP BY, LIKE, CASE), so the same
 adapter should run on any database SQLAlchemy supports: accent-insensitive search relies on the
-precomputed ``news.search_text`` and calendar grouping on ``published_year``/``published_month``.
+precomputed ``news.search_text`` and calendar grouping and lookups on ``published_year``,
+``published_month`` and ``published_day``.
 """
 
 from collections import defaultdict
@@ -12,6 +14,7 @@ from typing import Any
 from sqlalchemy import ColumnElement, Select, and_, case, func, literal, null, or_, select
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
+from msf_timeline_news.application.on_this_day import MonthDay
 from msf_timeline_news.application.timeline import (
     CountryYearCount,
     Dimension,
@@ -23,6 +26,7 @@ from msf_timeline_news.application.timeline import (
     TagRef,
     YearMonth,
 )
+from msf_timeline_news.domain.front_page import Story
 from msf_timeline_news.domain.news import (
     BLOG_TAG_SLUG,
     EXTRA_PLACE_TAGS,
@@ -201,6 +205,78 @@ class SqlAlchemyNewsQueries:
             )
             for row in rows
         ]
+
+
+class SqlAlchemyOnThisDayQueries:
+    def __init__(self, engine: AsyncEngine) -> None:
+        self._engine = engine
+
+    async def stories_on(self, day: MonthDay, *, up_to_year: int) -> list[Story]:
+        related = (
+            select(news_related.c.news_id, func.count().label("related_count"))
+            .where(news_related.c.source == RelatedNewsSource.MANUAL.value)
+            .group_by(news_related.c.news_id)
+            .subquery()
+        )
+        query = (
+            select(
+                news.c.id,
+                news.c.url,
+                news.c.title,
+                news.c.subtitle,
+                news.c.summary,
+                news.c.published_at,
+                news.c.image_url,
+                func.coalesce(related.c.related_count, 0).label("related_count"),
+            )
+            .outerjoin(related, related.c.news_id == news.c.id)
+            .where(*_on_day(day), news.c.published_year <= up_to_year)
+        )
+        async with self._engine.connect() as conn:
+            rows = (await conn.execute(query)).all()
+            ids = [row.id for row in rows]
+            if not ids:
+                return []
+            place_names = await _names(conn, ids, Dimension.COUNTRY)
+            context_names = await _names(conn, ids, Dimension.CONTEXT)
+        return [
+            Story(
+                url=row.url,
+                title=row.title,
+                subtitle=row.subtitle,
+                summary=row.summary,
+                published_at=row.published_at,
+                image_url=row.image_url,
+                countries=tuple(place_names[row.id]),
+                contexts=tuple(context_names[row.id]),
+                related_count=row.related_count,
+            )
+            for row in rows
+        ]
+
+    async def story_counts(
+        self, days: Sequence[MonthDay], *, up_to_year: int
+    ) -> dict[MonthDay, int]:
+        if not days:
+            return {}
+        month, day = news.c.published_month, news.c.published_day
+        query = (
+            select(month, day, func.count())
+            .where(or_(*(and_(*_on_day(d)) for d in days)), news.c.published_year <= up_to_year)
+            .group_by(month, day)
+        )
+        async with self._engine.connect() as conn:
+            rows = (await conn.execute(query)).all()
+        return {MonthDay(m, d): count for m, d, count in rows}
+
+    async def first_year(self) -> int | None:
+        async with self._engine.connect() as conn:
+            year: int | None = await conn.scalar(select(func.min(news.c.published_year)))
+        return year
+
+
+def _on_day(day: MonthDay) -> tuple[ColumnElement[bool], ColumnElement[bool]]:
+    return news.c.published_month == day.month, news.c.published_day == day.day
 
 
 _NAMED_DIMENSIONS = {
