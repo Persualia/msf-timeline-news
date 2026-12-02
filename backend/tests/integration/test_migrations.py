@@ -4,8 +4,10 @@ from datetime import UTC, datetime
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 from msf_timeline_news.infrastructure.persistence.engine import create_engine
+from msf_timeline_news.infrastructure.persistence.tables import metadata
 
 URL = "https://www.msf.es/noticia/migrated"
 
@@ -51,3 +53,33 @@ def test_published_day_is_backfilled_in_the_site_timezone(
     days = _execute(database_url, "SELECT published_day FROM news WHERE url = :url", url=URL)
     _execute(database_url, "DELETE FROM pages WHERE url = :url", url=URL)
     assert days == [(1,)]
+
+
+async def test_row_level_security_is_enabled_on_every_table(db: AsyncEngine) -> None:
+    async with db.connect() as conn:
+        result = await conn.execute(
+            text(
+                "SELECT relname FROM pg_class"
+                " WHERE relnamespace = 'public'::regnamespace AND relkind = 'r'"
+                " AND relrowsecurity"
+            )
+        )
+        protected = set(result.scalars())
+
+    assert protected == {*metadata.tables, "alembic_version"}
+
+
+async def test_row_level_security_without_policies_hides_rows_from_other_roles(
+    db: AsyncEngine,
+) -> None:
+    # Stands in for Supabase's REST API roles; everything is rolled back, the role included.
+    async with db.connect() as conn, conn.begin() as transaction:
+        await conn.execute(text("INSERT INTO pages (url) VALUES (:url)"), {"url": URL})
+        await conn.execute(text("CREATE ROLE rest_api_reader NOLOGIN"))
+        await conn.execute(text("GRANT SELECT ON pages TO rest_api_reader"))
+        owner_count = (await conn.execute(text("SELECT count(*) FROM pages"))).scalar_one()
+        await conn.execute(text("SET LOCAL ROLE rest_api_reader"))
+        reader_count = (await conn.execute(text("SELECT count(*) FROM pages"))).scalar_one()
+        await transaction.rollback()
+
+    assert (owner_count, reader_count) == (1, 0)

@@ -39,7 +39,7 @@ e2e-install: ## Install Playwright browsers (chromium)
 # --- Run ---------------------------------------------------------------------
 
 .PHONY: start stop free-ports dev-backend dev-frontend
-start: install free-ports db-up db-migrate ## Run DB, backend and frontend with hot reload (frontend proxies /api to backend)
+start: install free-ports $(LOCAL_DB_UP) db-migrate ## Run backend and frontend with hot reload (local DB only if APP_DATABASE_URL is local/unset)
 	@echo "Backend:  http://$(BACKEND_HOST):$(BACKEND_PORT)/api/docs"
 	@echo "Frontend: http://localhost:$(FRONTEND_PORT)"
 	@$(MAKE) --no-print-directory -j2 dev-backend dev-frontend
@@ -74,6 +74,11 @@ POSTGRES_PORT ?= 5433
 POSTGRES_USER ?= msf
 POSTGRES_DB ?= msf_timeline_news
 
+# The app uses APP_DATABASE_URL (e.g. Supabase) when set; the local compose DB is only
+# started when that URL is unset or points to this machine.
+LOCAL_DATABASE_URL := postgresql+asyncpg://msf:msf@127.0.0.1:$(POSTGRES_PORT)/$(POSTGRES_DB)
+LOCAL_DB_UP := $(if $(APP_DATABASE_URL),$(if $(findstring @127.0.0.1:,$(APP_DATABASE_URL))$(findstring @localhost:,$(APP_DATABASE_URL)),db-up,),db-up)
+
 .PHONY: db-up db-down db-migrate db-revision db-psql
 db-up: ## Start PostgreSQL (docker compose) and wait until it is healthy
 	$(COMPOSE) up -d --wait postgres
@@ -94,6 +99,9 @@ db-psql: ## Open psql inside the database container
 # --- Ingestion (msf.es via Cloudflare Browser Run; every step is resumable) ----
 
 .PHONY: ingest-discover ingest-fetch ingest-import ingest-parse ingest-stats
+# Ingestion always runs against the local DB: it holds the raw HTML (pages.html), which the
+# hosted copy (Supabase) does not.
+ingest-discover ingest-fetch ingest-import ingest-parse ingest-stats: export APP_DATABASE_URL := $(LOCAL_DATABASE_URL)
 ingest-discover: db-up db-migrate ## Register every news URL from the msf.es sitemap as pending
 	$(UV) run msf-ingest discover
 
@@ -172,6 +180,16 @@ api-types: ## Regenerate frontend API types from the backend OpenAPI schema
 paper-assets: ## Regenerate the embedded assets of the MSF Times front page (fonts, texture, maps)
 	pnpm --dir tools/paper-assets install --frozen-lockfile
 	pnpm --dir tools/paper-assets build
+
+PAPER_BASE_URL ?= http://$(BACKEND_HOST):$(BACKEND_PORT)
+.PHONY: paper-pdfs
+paper-pdfs: ## Print msf-times-pdf/<sepia|blanco>/msf-times-MM-DD.pdf for 366 days (needs backend up): [PAPER=white] [YEAR=] [FORCE=1] [ONLY=MM-DD]
+	@PAPER="$(PAPER)" YEAR="$(YEAR)" LEAP="$(LEAP)" FORCE="$(FORCE)" ONLY="$(ONLY)" PAPER_BASE_URL="$(PAPER_BASE_URL)" \
+		node tools/paper-pdfs/generate.mjs
+
+.PHONY: paper-pdfs-upload
+paper-pdfs-upload: ## Upload msf-times-pdf/{sepia,blanco} to S3 (AWS_* in .env): [PAPER=sepia|blanco] [FORCE=1] [DRY_RUN=1]
+	uv run tools/paper-pdfs/upload.py $(if $(PAPER),--paper $(PAPER)) $(if $(FORCE),--force) $(if $(DRY_RUN),--dry-run)
 
 .PHONY: clean
 clean: ## Remove build artifacts and caches

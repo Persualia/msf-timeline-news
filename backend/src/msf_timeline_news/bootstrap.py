@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 
 import httpx2
 from fastapi import FastAPI
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 from msf_timeline_news.application.get_health import GetHealth
 from msf_timeline_news.application.ingestion import (
@@ -40,11 +41,19 @@ from msf_timeline_news.infrastructure.persistence.page_store import PostgresPage
 _BROWSER_RUN_TIMEOUT_SECONDS = 120
 
 
+def _create_engine(settings: Settings) -> AsyncEngine:
+    return create_engine(
+        settings.database_url,
+        pool_size=settings.database_pool_size,
+        max_overflow=settings.database_max_overflow,
+    )
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(level=settings.log_level, json=settings.log_json)
     # Connections are opened lazily, on the first query.
-    engine = create_engine(settings.database_url)
+    engine = _create_engine(settings)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -82,7 +91,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
 @asynccontextmanager
 async def ingestion_commands(settings: Settings) -> AsyncIterator[cli.IngestionCommands]:
-    engine = create_engine(settings.database_url)
+    engine = _create_engine(settings)
     clock = SystemClock()
     store = PostgresPageStore(engine)
     parse = ParsePages(

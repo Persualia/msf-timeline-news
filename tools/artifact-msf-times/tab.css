@@ -1,18 +1,56 @@
 /* H · MSF Times */
-.mt-date{flex:0 1 190px;min-width:0}
-.mt-date input{width:100%;height:42px;border:1px solid var(--line);background:var(--bg);padding:0 10px;border-radius:0;font-variant-numeric:tabular-nums}
-.mt-date input:hover{border-color:var(--ink)}
-.mt-nav{display:inline-flex;border:1px solid var(--ink)}
-.mt-nav button{height:40px;padding:0 13px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;text-align:center}
-.mt-nav button+button{border-left:1px solid var(--ink)}
-.mt-nav button:hover{background:var(--ink);color:#fff}
-.mt-bar .count{margin-left:auto;white-space:normal}
-.mt-note{margin:0;padding:8px 10px;font-size:13.5px;color:var(--ink2)}
-.mt-stage{background:var(--wash);padding:14px;min-width:0}
-.mt-host{display:block;position:relative;overflow:hidden;margin:0 auto}
-.mt-host iframe{position:absolute;left:0;top:0;width:297mm;border:0;transform-origin:0 0;background:none}
-.mt-msg{padding:60px 20px;text-align:center;color:var(--ink2)}
-.mt-out{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 10px;border-top:1px solid var(--ink)}
-.mt-out p{margin:0;font-size:13.5px;color:var(--ink2);flex:1 1 280px;min-width:0}
-.mt-out output{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.mt-src{display:block;width:calc(100% - 20px);margin:0 10px 10px;height:150px;border:1px solid var(--line);border-radius:0;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px;background:var(--bg);color:var(--ink)}
+/* The look of the Astro app (shadcn/ui, neutral theme, Geist) in plain CSS. */
+.mt{--mt-fg:#0a0a0a;--mt-muted-fg:#737373;--mt-border:#e5e5e5;--mt-muted:#f5f5f5;--mt-primary:#171717;--mt-ring:#a1a1a1;--mt-danger:#e7000b;
+  display:flex;flex-direction:column;gap:16px;max-width:992px;margin-top:16px;min-width:0;color:var(--mt-fg);font:400 14px/1.43 "Geist",ui-sans-serif,system-ui,sans-serif}
+.mt p{margin:0}
+.mt svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.mt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mt-bar,.mt-dates,.mt-seg,.mt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mt-dates{gap:4px;flex-wrap:nowrap}
+.mt-seg{margin-left:auto;gap:4px}
+.mt-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--mt-border);border-radius:10px;background:#fff;color:var(--mt-fg);font-family:inherit;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;transition:background-color .15s,box-shadow .15s;user-select:none}
+.mt-btn:hover,.mt-btn[aria-expanded="true"],.mt-btn[aria-pressed="true"]{background:var(--mt-muted)}
+.mt-btn:active:not(:disabled){transform:translateY(1px)}
+.mt-btn:disabled{opacity:.5;pointer-events:none}
+.mt :focus-visible{outline:none;border-color:var(--mt-ring);box-shadow:0 0 0 3px rgb(161 161 161 / .5)}
+.mt-icon{width:32px;padding:0}
+.mt-ghost{border-color:transparent;background:none}
+.mt-sm{height:28px;gap:4px;border-radius:8px;font-size:12.8px}
+.mt-sm svg{width:14px;height:14px}
+.mt-pick{position:relative;flex:0 1 auto;min-width:0}
+.mt-date{min-width:208px;max-width:100%;justify-content:flex-start;font-weight:400;overflow:hidden}
+.mt-sum{min-height:20px;color:var(--mt-muted-fg)}
+.mt-sum strong{font-weight:500;color:var(--mt-fg)}
+.mt-skel{border-radius:8px;background:var(--mt-muted);animation:mt-pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+.mt-sum .mt-skel{width:288px;max-width:100%;height:20px}
+@keyframes mt-pulse{50%{opacity:.5}}
+.mt-alert{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:start;padding:10px 12px;border:1px solid var(--mt-border);border-radius:10px;color:var(--mt-danger);background:#fff}
+.mt-alert b{font-weight:500}
+.mt-alert p{grid-column:2;color:rgb(231 0 11 / .9)}
+.mt-alert svg{margin-top:2px}
+.mt-alert .mt-btn{grid-row:1/3;grid-column:3;color:var(--mt-fg)}
+.mt-preview{position:relative;width:100%;overflow:hidden;border:1px solid var(--mt-border);border-radius:10px;background:#e5e5e5;box-shadow:0 1px 3px rgb(0 0 0 / .1),0 1px 2px -1px rgb(0 0 0 / .1)}
+.mt-preview iframe{position:absolute;top:0;left:50%;width:297mm;border:0;background:#fff;transform-origin:50% 0}
+.mt-loading{position:absolute;inset:0;padding:16px;background:#fff}
+.mt-loading .mt-skel{width:100%;height:100%}
+.mt-stories{padding:12px 16px;border:1px solid var(--mt-border);border-radius:10px}
+.mt-stories summary{cursor:pointer;font-weight:500}
+.mt-stories ol{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.mt-stories li{display:flex;gap:12px}
+.mt-stories li>span:first-child{width:40px;flex-shrink:0;color:var(--mt-muted-fg);font-variant-numeric:tabular-nums}
+.mt-stories a{text-decoration:none;text-underline-offset:4px}
+.mt-stories a:hover{text-decoration:underline}
+.mt-stories .mt-place{color:var(--mt-muted-fg)}
+.mt-cal{position:absolute;z-index:20;top:calc(100% + 4px);left:0;padding:12px;border:1px solid var(--mt-border);border-radius:10px;background:#fff;box-shadow:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1)}
+.mt-cal header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:500}
+.mt-cal header .mt-btn{width:28px;height:28px;padding:0;border-color:transparent;background:none}
+.mt-cal header .mt-btn:hover{background:var(--mt-muted)}
+.mt-cal [role="grid"]{display:grid;grid-template-columns:repeat(7,32px);gap:2px}
+.mt-cal abbr{text-decoration:none;text-align:center;font-size:12.8px;color:var(--mt-muted-fg);line-height:28px}
+.mt-cal [role="grid"] button{height:32px;border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.mt-cal [role="grid"] button:hover{background:var(--mt-muted)}
+.mt-cal [role="grid"] button.mt-today{background:var(--mt-muted)}
+.mt-cal [role="grid"] button[aria-selected="true"]{background:var(--mt-primary);color:#fafafa}
+.mt-cal [role="grid"] button.mt-leap{color:var(--mt-muted-fg)}
+@media (max-width:520px){.mt-seg{margin-left:0}.mt-date{min-width:0;flex:1}.mt-pick{flex:1}}
+@media (prefers-reduced-motion: reduce){.mt-skel{animation:none}.mt-btn{transition:none}}

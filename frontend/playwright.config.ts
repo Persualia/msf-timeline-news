@@ -26,7 +26,8 @@ export default defineConfig({
     {
       // --ignore-lock: always run in the foreground so Playwright owns the process.
       command: `pnpm exec astro dev --ignore-lock --host 127.0.0.1 --port ${frontendPort}`,
-      url: `http://127.0.0.1:${frontendPort}`,
+      // A tracked public file: `/` is the generated prototype, absent in CI (404 is never "ready").
+      url: `http://127.0.0.1:${frontendPort}/favicon.svg`,
       reuseExistingServer: !isCI,
       env: { API_PROXY_TARGET: `http://127.0.0.1:${backendPort}` },
     },

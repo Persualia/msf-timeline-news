@@ -1,13 +1,13 @@
 """Builds the "H · MSF Times" tab of the prototype artifact from the backend's own renderer.
 
 Every edition of YEAR is rendered by the real use case (GetEdition + JinjaFrontPageRenderer) from
-the local compose database, in sepia and white paper, and stored in a few JSON files that the tab
-loads on demand; fonts, stylesheet and paper texture are shared files, linked by every edition.
-Nothing of the front page is reimplemented in JavaScript.
+the database of APP_DATABASE_URL (read only), in sepia and white paper, and stored in a few JSON
+files that the tab loads on demand; fonts, stylesheet and paper texture are shared files, linked
+by every edition. Nothing of the front page is reimplemented in JavaScript.
 
-Usage (from the repository root, compose Postgres running on :5433):
+Usage (from the repository root; APP_DATABASE_URL from .env, or the compose Postgres on :5433):
 
-    uv --directory backend run python ../tools/artifact-msf-times/build.py \\
+    uv --directory backend run --env-file ../.env python ../tools/artifact-msf-times/build.py \\
         <saved artifact index.html> <out_dir>
 
 Options: --local-copy PATH / --no-local-copy (see update_local_copy).
@@ -36,11 +36,12 @@ from msf_timeline_news.infrastructure.persistence.engine import create_engine
 from msf_timeline_news.infrastructure.persistence.news_queries import (
     SqlAlchemyOnThisDayQueries,
 )
+from sqlalchemy.engine import make_url
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-# Served by the frontend dev server at /prototipo/index.html (git-ignored).
-LOCAL_COPY = ROOT / "frontend/public/prototipo"
+# The frontend's public directory: the prototype is the site root (/, git-ignored there).
+LOCAL_COPY = ROOT / "frontend/public"
 # What the platform wraps around a published page, for the local copy.
 SKELETON = (
     '<!doctype html><html lang="es"><head><meta charset="utf-8">'
@@ -58,8 +59,12 @@ FRONT_PAGE_MAX = 22
 # Published paths, relative to the page.
 ASSETS = "msf-times/assets/"
 EDITIONS = "msf-times/editions/"
-# The compose database: never the Homebrew PostgreSQL that may listen on 5432.
-DATABASE_PORT = ":5433/"
+# What the build owns in the local copy; everything else there (favicons...) is left alone.
+INDEX = "index.html"
+SUPPORT_DIR = "msf-times"
+# A local server on PostgreSQL's default port is the Homebrew one, never this project's database.
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+DEFAULT_PORT = 5432
 
 SUMMARY = """  <div class="reco">
     <p class="eyebrow">Aparte: para imprimir y compartir</p>
@@ -71,8 +76,9 @@ SUMMARY = """  <div class="reco">
 
 """
 SECTION = """<section data-view="msf-times" hidden>
-  <p class="try"><b>Prueba:</b> cambia de fecha · pasa al día siguiente · mira el {busiest}, el {empty} y el 29 de febrero (la edición de 2024) · cambia el papel · copia el HTML de la edición.</p>
-  <div class="frame" id="p-times"></div>
+  <p class="try"><b>Prueba:</b> cambia de fecha · pasa al día siguiente · mira el {busiest}, el {empty} y el 29 de febrero (la edición de 2024) · cambia el papel · abre el HTML o descarga el PDF.</p>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <div class="mt" id="p-times"></div>
 </section>
 
 """
@@ -109,14 +115,28 @@ def edition_days() -> list[date]:
     return days
 
 
+def check_database(url: str) -> None:
+    """Refuses a local server on 5432 (or a socket): that one is not this project's database."""
+    parsed = make_url(url)
+    host = parsed.host or ""
+    local = not host or host.startswith("/") or host in LOCAL_HOSTS
+    if local and (parsed.port or DEFAULT_PORT) == DEFAULT_PORT:
+        raise SystemExit(
+            f"refusing a local database on port {DEFAULT_PORT}: {parsed.render_as_string()}"
+        )
+
+
 async def render_editions(out_dir: Path) -> list[Edition]:
     settings = get_settings()
-    if DATABASE_PORT not in settings.database_url:
-        raise SystemExit(f"not the compose database: {settings.database_url}")
+    check_database(settings.database_url)
+    # Every transaction is READ ONLY: the build reads the archive, it never writes to it.
     engine = create_engine(settings.database_url)
     renderer = JinjaFrontPageRenderer(assets_url=ASSETS)
     get_edition = GetEdition(
-        queries=SqlAlchemyOnThisDayQueries(engine), clock=SystemClock()
+        queries=SqlAlchemyOnThisDayQueries(
+            engine.execution_options(postgresql_readonly=True)
+        ),
+        clock=SystemClock(),
     )
     try:
         editions = [await get_edition.execute(day) for day in edition_days()]
@@ -155,16 +175,18 @@ def edition_entry(
         bodies.add(html[cut:])
     if len(bodies) != 1:
         raise SystemExit(f"papers differ beyond the head on {edition.date}")
-    years = (
-        [edition.year_counts[0].year, edition.year_counts[-1].year]
-        if edition.year_counts
-        else []
-    )
+    counts = edition.year_counts
     return {
         "date": edition.date.isoformat(),
         "total": edition.total,
-        "years": years,
+        # First year, last year and how many distinct years: the summary of /api/on-this-day.
+        "years": [counts[0].year, counts[-1].year, len(counts)] if counts else [],
         "pages": edition.front_page.page_count,
+        # In reading order, as [year, title, url, place or null] to keep the file small.
+        "stories": [
+            [story.year, story.title, story.url, story.place]
+            for story in (placed.story for placed in edition.front_page.stories)
+        ],
         "head": heads,
         "body": bodies.pop(),
     }
@@ -242,7 +264,7 @@ def build_page(source: Path, out_dir: Path, editions: list[Edition]) -> None:
         if count != 1 and new not in page:
             raise SystemExit(f"text found {count} times: {old[:60]!r}")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "index.html").write_text(page, "utf-8")
+    (out_dir / INDEX).write_text(page, "utf-8")
 
 
 _WORDS = (
@@ -264,20 +286,21 @@ def words(count: int) -> str:
 
 
 def update_local_copy(out_dir: Path, local: Path) -> None:
-    """Replaces the copy the frontend dev server shows with the output: a whole document, with a
-    minimal skeleton of its own, and the supporting files. Nothing of earlier builds is left."""
-    index = local / "index.html"
-    if local.exists() and not (
-        index.exists() and 'data-view="msf-times"' in index.read_text("utf-8")
-    ):
+    """Replaces the copy the frontend serves at / with the output: index.html, a whole document
+    with a minimal skeleton of its own, and msf-times/ (nothing of earlier builds is left there).
+    Only those two entries are touched, so the copy can live next to other public files."""
+    index = local / INDEX
+    ours = index.exists() and 'data-view="msf-times"' in index.read_text("utf-8")
+    if not ours and (index.exists() or (local / SUPPORT_DIR).exists()):
         raise SystemExit(
-            f"{local} does not look like a copy of the prototype; not touching it"
+            f"{index} is not a copy of the prototype; not touching {local}"
         )
-    shutil.rmtree(local, ignore_errors=True)
-    shutil.copytree(out_dir, local)
-    page = (out_dir / "index.html").read_text("utf-8")
-    (local / "index.html").write_text(SKELETON + page + "</body></html>\n", "utf-8")
-    print(f"local copy updated: {local}")
+    local.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(local / SUPPORT_DIR, ignore_errors=True)
+    shutil.copytree(out_dir / SUPPORT_DIR, local / SUPPORT_DIR)
+    page = (out_dir / INDEX).read_text("utf-8")
+    index.write_text(SKELETON + page + "</body></html>\n", "utf-8")
+    print(f"local copy updated: {index} and {local / SUPPORT_DIR}/")
 
 
 def main() -> None:
@@ -294,7 +317,7 @@ def main() -> None:
         "--local-copy",
         type=Path,
         default=LOCAL_COPY,
-        help=f"copy shown by the frontend dev server (default: {LOCAL_COPY.relative_to(ROOT)})",
+        help=f"directory served at the site root (default: {LOCAL_COPY.relative_to(ROOT)})",
     )
     parser.add_argument(
         "--no-local-copy", action="store_true", help="leave the local copy alone"
