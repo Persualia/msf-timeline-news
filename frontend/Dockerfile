@@ -8,7 +8,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm exec astro build
 
-FROM nginx:1.29-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 # Upstream for /api; override at runtime, e.g. -e API_UPSTREAM=http://api.internal:8000
 ENV API_UPSTREAM=http://backend:8000
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
