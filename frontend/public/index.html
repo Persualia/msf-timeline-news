@@ -1,5 +1,9 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Opciones frontend MSF Timeline</title>
+<title>MSF Timeline · 22 años de noticias de Médicos Sin Fronteras</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -47,34 +51,6 @@ p{margin:0 0 12px}
 .ph{background:var(--photo);display:block;flex:none}
 section[data-view]{display:flex;flex-direction:column;gap:22px}
 
-/* resumen */
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 30px;border-top:3px solid var(--ink)}
-.opt{padding:18px 0 20px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
-.opt h3{font-size:22px;margin:0}
-.opt dl{margin:0;display:grid;gap:6px;font-size:14.5px}
-.opt dt{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.opt dd{margin:0}
-.opt .btn{align-self:flex-start;margin-top:auto}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:14.5px}
-th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--hair);vertical-align:top}
-thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--ink)}
-.dots{letter-spacing:2px;color:var(--red);white-space:nowrap}
-.dots i{color:var(--line);font-style:normal}
-.reco{border-left:3px solid var(--red);padding:4px 0 4px 18px;max-width:72ch}
-.swatches{display:flex;flex-wrap:wrap;gap:14px}
-.sw{display:flex;align-items:center;gap:8px;font-size:13px}
-.sw b{width:34px;height:34px;border:1px solid var(--line);display:block}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 40px}
-.qa{display:grid;gap:18px;max-width:74ch}
-.qa h3{margin-bottom:4px}
-.qa p{margin:0;color:var(--ink2)}
-ul.req{margin:0;padding:0;list-style:none;display:grid;gap:9px}
-ul.req li{padding-left:18px;position:relative}
-ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--red)}
-.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border:1px solid var(--line);color:var(--mute);margin-left:4px;white-space:nowrap}
-.tag.ok{border-color:var(--ink);color:var(--ink)}
-
 /* marco de prototipo */
 .try{font-size:14px;color:var(--ink2);margin:0}
 .try b{color:var(--ink)}
@@ -89,39 +65,9 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
 .count{font-size:13.5px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .linkbtn{font-size:13.5px;text-decoration:underline;color:var(--ink)}
 .linkbtn:hover{color:var(--red)}
-
-/* A · río */
-.rio{display:grid;grid-template-columns:minmax(0,1fr) 78px;height:clamp(540px,80vh,840px)}
-.rio-main{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
-.rio-pinned{position:absolute;left:0;right:0;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ink);padding:0 12px 8px;height:46px;align-items:flex-end;font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:10px}
-.rio-pinned span:last-child{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
-.rio-scroll{flex:1;overflow-y:auto;position:relative;min-height:0;overscroll-behavior:contain}
-.rio-spacer{position:relative}
-.mhead{position:absolute;left:0;right:0;padding:0 12px;display:flex;align-items:flex-end;justify-content:space-between;font-weight:700;font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:8px}
-.mhead span:last-child{font-weight:400;color:var(--mute)}
-.row{position:absolute;left:0;right:0;display:flex;gap:14px;padding:10px 12px;border-bottom:1px solid var(--hair);overflow:hidden}
-.row:hover,.row.active{background:var(--wash)}
-.row.active{box-shadow:inset 3px 0 0 var(--red)}
-.row .ph{width:132px;align-self:stretch}
-.row-b{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
-.row-m{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.row-m .pin{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
-.row-m time{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.row-t{font-weight:700;font-size:16.5px;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.row-s{font-size:13.5px;color:var(--ink2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rail{position:relative;border-left:1px solid var(--line);touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
-.rail canvas{position:absolute;inset:0;width:100%;height:100%}
-.rail-win{position:absolute;left:0;right:0;border:2px solid var(--ink);border-left-width:4px;pointer-events:none;min-height:8px}
-.rail-tip{position:absolute;right:calc(100% + 6px);background:var(--ink);color:#fff;font-size:12.5px;padding:4px 8px;white-space:nowrap;pointer-events:none;transform:translateY(-50%);z-index:3;font-variant-numeric:tabular-nums}
 .empty{padding:60px 20px;text-align:center;color:var(--ink2)}
-@media (max-width:620px){
-  .rio{grid-template-columns:minmax(0,1fr) 54px}
-  .row .ph{width:84px}
-  .row-s{display:none}
-  .row-t{-webkit-line-clamp:3;font-size:15.5px}
-}
 
-/* B · sismógrafo */
+/* sismógrafo */
 .seg{display:inline-flex;border:1px solid var(--ink)}
 .seg button{padding:9px 14px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -155,7 +101,7 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
   .sis-labs button span:last-child{display:none}
 }
 
-/* C · episodios */
+/* episodios */
 .strip-h{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 .day{flex:0 0 228px;scroll-snap-align:start;border-top:3px solid var(--ink);padding:10px 0 4px;display:flex;flex-direction:column;gap:5px}
 .day:hover .day-t{color:var(--red)}
@@ -216,7 +162,7 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
 .hc-s{font-size:13px;color:var(--ink2);line-height:1.35}
 .hc-f{font-size:12.5px;color:var(--mute);border-top:1px solid var(--hair);padding-top:6px;margin-top:2px}
 
-/* D · mapa */
+/* mapa */
 .mapa{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr)}
 .map-stage{position:relative;min-width:0;background:var(--bg)}
 .map-stage canvas{display:block;width:100%;cursor:default}
@@ -241,7 +187,7 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
   .map-side{border-left:0;border-top:1px solid var(--ink);height:auto;min-height:0;max-height:340px}
 }
 
-/* E · relacionadas */
+/* relacionadas */
 .hil-res{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--bg);border:1px solid var(--ink);border-top:0;max-height:320px;overflow-y:auto}
 .hil-starts{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
 .chipbtn{font-size:13px;border:1px solid var(--line);padding:4px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -269,86 +215,9 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
 .hil-list h3{padding:14px 14px 8px;margin:0;border-top:1px solid var(--ink)}
 .hil-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 
-/* F · tu fecha (captación) */
-.lm{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px 40px;align-items:start}
-.lm-stage{border:1px solid var(--ink);min-height:660px;display:flex;flex-direction:column;background:var(--bg);min-width:0}
-.lm-stage:focus-visible{outline-offset:4px}
-.lm-prog{display:flex;gap:3px;padding:10px 14px 0}
-.lm-prog i{flex:1;height:3px;background:var(--line)}
-.lm-prog i.on{background:var(--red)}
-.lm-body{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 18px 16px;min-width:0}
-.lm-body h2{font-size:28px;font-weight:400;line-height:1.15;margin:0;letter-spacing:-.01em}
-.lm-body h3{font-size:20px;font-weight:700;line-height:1.22;margin:0;text-wrap:pretty}
-.lm-body p{margin:0}
-.lm-year{font-size:76px;line-height:.95;font-weight:400;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.lm-when{font-size:13.5px;color:var(--mute)}
-.lm-map{display:block;width:100%;background:var(--bg)}
-.lm-foot{margin-top:auto;display:flex;gap:8px;justify-content:space-between;align-items:center;padding-top:8px}
-.lm-foot .btn{justify-content:center}
-.lm-row{display:flex;gap:8px}
-.lm-row .field{flex:1 1 0}
-.lm-chips{display:flex;flex-wrap:wrap;gap:6px}
-.lm-opts{display:grid;gap:8px}
-.lm-opt{border:1px solid var(--ink);padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;width:100%}
-.lm-opt:hover:not(:disabled){background:var(--ink);color:#fff}
-.lm-opt:disabled{cursor:default;border-color:var(--line);color:var(--mute)}
-.lm-opt.ok{border-color:var(--ink);background:var(--ink);color:#fff}
-.lm-opt.ko{text-decoration:line-through}
-.lm-opt span{font-weight:400;font-variant-numeric:tabular-nums}
-.lm-lock{border-top:1px solid var(--ink);margin:0;padding:0;list-style:none}
-.lm-lock li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--hair);font-size:13.5px;align-items:center}
-.lm-lock b{font-variant-numeric:tabular-nums}
-.lm-lock .bars{display:block;height:9px;background:var(--line);margin-top:5px}
-.lm-lock .more{display:block;color:var(--mute);grid-column:1/-1}
-.lm-form{display:grid;gap:8px;border:1px solid var(--ink);padding:14px}
-.lm-form label.t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.lm-form input[type=email],.lm-form input[type=tel]{height:44px;border:1px solid var(--line);padding:0 12px;border-radius:0;width:100%;background:var(--bg)}
-.lm-form input:hover{border-color:var(--ink)}
-.lm-check{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:13px;color:var(--ink2);align-items:start}
-.lm-check input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--red)}
-.lm-err{color:var(--red-d);font-size:13px;font-weight:700}
-.lm-note{font-size:12.5px;color:var(--mute)}
-.lm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.lm-stats div{padding:10px 8px 10px 0;font-size:12.5px;color:var(--ink2);line-height:1.25}
-.lm-stats b{display:block;font-size:24px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
-.lm-list{margin:0 -18px}
-.lm-list .item{padding-inline:18px}
-.lm-done{border:1px solid var(--ink);padding:14px;font-weight:700}
-.lm-notes{display:grid;gap:22px;max-width:62ch}
-.lm-notes ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.lm-notes h3{margin-bottom:8px}
-@media (max-width:860px){ .lm{grid-template-columns:minmax(0,1fr)} .lm-stage{min-height:600px} .lm-year{font-size:64px} }
-
-/* G · crisis olvidadas (test + ficha) */
+/* crisis olvidadas (ficha) */
 .cr-step{display:flex;flex-direction:column;gap:14px}
 .cr-step>h2{margin:0}
-.cr-form{border:1px solid var(--ink);max-width:460px;padding:18px;display:grid;gap:14px}
-.cr-form .cr-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.cr-form h3{font-size:22px;font-weight:400;margin:0}
-.cr-q{display:grid;gap:6px}
-.cr-q label{font-weight:700;font-size:15px;line-height:1.3}
-.cr-q .field{flex:none}
-.cr-form .btn{justify-content:center}
-.cr-form .btn:disabled{background:var(--line);color:var(--mute);cursor:default}
-.cr-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 30px;border-top:3px solid var(--ink)}
-.cr-a{padding:16px 0 20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
-.cr-a h3{margin:0;font-weight:700;text-wrap:pretty}
-.cr-a p{margin:0}
-.cr-a .btn{align-self:flex-start;margin-top:auto}
-.cr-res{font-size:14.5px}
-.cr-res .you{color:var(--mute)}
-.cr-rows{display:grid;gap:10px}
-.cr-rh{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-variant-numeric:tabular-nums}
-.cr-row.ok .cr-rh{font-weight:700;color:var(--red-d)}
-.cr-bars{display:flex;align-items:flex-end;gap:1px;height:40px;border-bottom:1px solid var(--ink)}
-.cr-bars.tall{height:96px}
-.cr-bars i{flex:1;background:var(--ink);min-width:0}
-.cr-row.ok .cr-bars i,.cr-bars i.pk{background:var(--red)}
-.cr-cells{display:flex;gap:2px}
-.cr-cells i{flex:1;height:16px;border:1px solid var(--line);min-width:0}
-.cr-cells i.on{background:var(--ink);border-color:var(--ink)}
-.cr-row.ok .cr-cells i.on{background:var(--red);border-color:var(--red)}
-.cr-ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cr-head{padding:16px 14px 12px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
 .cr-head h3{font-size:clamp(24px,3.4vw,34px);font-weight:400;margin:0;line-height:1.1}
 .cr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 18px}
@@ -379,7 +248,7 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
 .cr-list{max-height:430px;overflow-y:auto;overscroll-behavior:contain}
 @media (max-width:860px){ .cr-cols{grid-template-columns:minmax(0,1fr)} .cr-cols>div+div{border-left:0;border-top:1px solid var(--ink)} }
 
-/* H · MSF Times */
+/* MSF Times */
 /* The look of the Astro app (shadcn/ui, neutral theme, Geist) in plain CSS. */
 .mt{--mt-fg:#0a0a0a;--mt-muted-fg:#737373;--mt-border:#e5e5e5;--mt-muted:#f5f5f5;--mt-primary:#171717;--mt-ring:#a1a1a1;--mt-danger:#e7000b;
   display:flex;flex-direction:column;gap:16px;max-width:992px;margin-top:16px;min-width:0;color:var(--mt-fg);font:400 14px/1.43 "Geist",ui-sans-serif,system-ui,sans-serif}
@@ -441,128 +310,24 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
 
 <div class="strip"><div class="wrap">Prototipo de trabajo con los datos reales del archivo · no es un sitio de Médicos Sin Fronteras</div></div>
 <header class="top"><div class="wrap">
-  <h1>Cinco formas de recorrer 22 años de noticias</h1>
+  <h1>Seis formas de recorrer 22 años de noticias</h1>
   <p class="lede">Cada pestaña es un prototipo que funciona con las <span id="nTotal">5.697</span> noticias del archivo. Las fotos no se copian: los bloques grises ocupan su sitio.</p>
   <nav class="tabs" aria-label="Secciones">
-    <a href="#resumen">Resumen</a>
-    <a href="#rio">A · Río</a>
-    <a href="#sismografo">B · Sismógrafo</a>
-    <a href="#episodios">C · Episodios</a>
-    <a href="#mapa">D · Mapa</a>
-    <a href="#relacionadas">E · Relacionadas</a>
-    <a href="#fecha">F · Tu fecha</a>
-    <a href="#crisis">G · Crisis olvidadas</a>
-    <a href="#msf-times">H · MSF Times</a>
-    <a href="#reflexion">Reflexión</a>
+    <a href="#msf-times">MSF Times</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#sismografo">Sismógrafo</a>
+    <a href="#crisis">Crisis olvidadas</a>
+    <a href="#episodios">Episodios</a>
+    <a href="#relacionadas">Relacionadas</a>
   </nav>
 </div></header>
 
 <main><div class="wrap">
 
-<section data-view="resumen">
-  <div class="opts">
-    <div class="opt">
-      <p class="eyebrow">Opción A</p>
-      <h3>Río</h3>
-      <p>La lista de msf.es, pero con el tiempo a la vista: una regleta de 22 años a la derecha que se arrastra para saltar a cualquier mes.</p>
-      <dl>
-        <div><dt>Responde</dt><dd>«¿Qué publicó MSF sobre esto, y cuándo?»</dd></div>
-        <div><dt>Mejor para</dt><dd>Periodistas y equipo de MSF que buscan algo concreto. Es la que mejor va en el móvil.</dd></div>
-      </dl>
-      <a class="btn" href="#rio">Abrir prototipo</a>
-    </div>
-    <div class="opt">
-      <p class="eyebrow">Opción B</p>
-      <h3>Sismógrafo</h3>
-      <p>Una línea por país y una marca por mes. De un vistazo se distingue la emergencia que estalla de la crisis que nunca se va.</p>
-      <dl>
-        <div><dt>Responde</dt><dd>«¿Dónde ha puesto MSF la atención, y cuánto duró?»</dd></div>
-        <div><dt>Mejor para</dt><dd>Entender y comparar: estudiantes, analistas, incidencia política.</dd></div>
-      </dl>
-      <a class="btn" href="#sismografo">Abrir prototipo</a>
-    </div>
-    <div class="opt">
-      <p class="eyebrow">Opción C</p>
-      <h3>Episodios</h3>
-      <p>Portada con los periodos de mayor intensidad, detectados por una regla fija, y lectura de cada uno de principio a fin, noticia a noticia.</p>
-      <dl>
-        <div><dt>Responde</dt><dd>«No sé qué buscar. ¿Por dónde empiezo?»</dd></div>
-        <div><dt>Mejor para</dt><dd>Socios y público general que llegan sin una pregunta.</dd></div>
-      </dl>
-      <a class="btn" href="#episodios">Abrir prototipo</a>
-    </div>
-    <div class="opt">
-      <p class="eyebrow">Opción D</p>
-      <h3>Mapa</h3>
-      <p>Un mapa mundial con un cabezal de reproducción: al pulsar play, los círculos de cada país crecen y se apagan mes a mes. Se filtra por tema o por país, y el mapa se acerca.</p>
-      <dl>
-        <div><dt>Responde</dt><dd>«¿Dónde estaba pasando, y cómo se fue moviendo?»</dd></div>
-        <div><dt>Mejor para</dt><dd>Primera impresión y público general; presentaciones y aulas.</dd></div>
-      </dl>
-      <a class="btn" href="#mapa">Abrir prototipo</a>
-    </div>
-    <div class="opt">
-      <p class="eyebrow">Opción E</p>
-      <h3>Relacionadas</h3>
-      <p>Se parte de una noticia y se dibujan las que la redacción enlazó con ella, ordenadas en el tiempo y por país. Cada punto lleva a sus propias relacionadas.</p>
-      <dl>
-        <div><dt>Responde</dt><dd>«¿De dónde viene esta noticia y qué vino después?»</dd></div>
-        <div><dt>Mejor para</dt><dd>Seguir un asunto que cruza países y años: migración, acceso a medicamentos.</dd></div>
-      </dl>
-      <a class="btn" href="#relacionadas">Abrir prototipo</a>
-    </div>
-  </div>
-
-  <div>
-    <h2>Cómo puntúa cada una</h2>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Criterio</th><th>A · Río</th><th>B · Sismógrafo</th><th>C · Episodios</th><th>D · Mapa</th><th>E · Relacionadas</th></tr></thead>
-      <tbody id="scores"></tbody>
-    </table></div>
-  </div>
-
-  <div class="reco">
-    <p class="eyebrow">Aparte: captación</p>
-    <h2>F · Tu fecha en el mundo</h2>
-    <p>Una pieza distinta de las cinco anteriores, pensada para el usuario final que llega desde un anuncio: elige su cumpleaños y ve qué contaba MSF alrededor de ese día, año a año. Tras cuatro años y una pregunta, se abre su línea del tiempo completa. El prototipo no lleva formulario: solo la parte interactiva.</p>
-    <p><a class="btn" href="#fecha">Abrir prototipo</a></p>
-    <h2 style="margin-top:22px">G · ¿Cuánto sabes de las crisis olvidadas?</h2>
-    <p>Un test de tres preguntas con desplegable, pensado para el formulario de Meta, y detrás el contenido: las respuestas dibujadas en el tiempo y una ficha para seguir cada crisis año a año, con sus hitos.</p>
-    <p><a class="btn" href="#crisis">Abrir prototipo</a></p>
-  </div>
-
-  <div class="reco">
-    <p class="eyebrow">Aparte: para imprimir y compartir</p>
-    <h2>H · MSF Times</h2>
-    <p>«Tal día como hoy» convertido en la portada de un diario antiguo. Se elige una fecha y la página se compone sola con lo que msf.es publicó ese día en otros años: titular, entradilla, foto y un globo que sitúa el país, y un anuncio para hacerse socio/a. Un día cualquiera trae 16 noticias; el que más, 28, y cuatro días del año no traen ninguna.</p>
-    <p>No es otra forma de recorrer el archivo: es una pieza diaria que se puede enviar, imprimir o colgar. Cada edición de esta pestaña es el HTML en A3 que genera el backend, el mismo que saldrá en PDF al pasarlo por Gotenberg.</p>
-    <p><a class="btn" href="#msf-times">Abrir prototipo</a></p>
-  </div>
-
-  <div class="reco">
-    <p class="eyebrow">Mi recomendación</p>
-    <h2>A como casa; el Mapa y el Sismógrafo como vistas hermanas; Relacionadas desde cada ficha</h2>
-    <p>El Río sigue siendo la única que sirve a todos desde el primer segundo y la que encaja con la API que ya existe. Debe ser la casa.</p>
-    <p>El Mapa y el Sismógrafo cuentan lo mismo, la atención de MSF por país a lo largo del tiempo, de dos maneras. El Mapa engancha y sitúa; el Sismógrafo compara mejor. Los dos se alimentan del mismo dato nuevo (la serie mensual por país), así que hacer uno deja el otro a medio camino. Si hay que elegir uno primero, el Mapa: es el que más se enseña y se comparte.</p>
-    <p>Relacionadas no la pondría como portada: nadie llega queriendo ver un grafo. Funciona como botón «Ver relacionadas» en la ficha de cada noticia, que es como está enlazada en este prototipo.</p>
-    <p>Episodios queda para más adelante: llamar «episodio» a un periodo es una decisión editorial aunque la tome una regla. «Tal día como hoy» sale de ahí y ya tiene pieza propia, MSF Times.</p>
-    <p>MSF Times no compite con las anteriores. Es lo que el archivo puede mandar fuera cada mañana sin que nadie lo edite: un PDF para el boletín, el tablón de una oficina o las redes. La pondría en marcha en cuanto exista el paso a PDF, porque es la única pieza que no necesita que la gente venga a buscarla.</p>
-  </div>
-</section>
-
-<section data-view="rio" hidden>
-  <p class="try"><b>Prueba:</b> arrastra la regleta de la derecha · filtra por «Haití» · escribe «ébola» · pulsa una tarjeta para ver su hilo · con el foco en la lista, flechas ↑ ↓ y Enter.</p>
-  <div class="frame" id="p-rio"></div>
-</section>
-
-<section data-view="sismografo" hidden>
-  <p class="try"><b>Prueba:</b> pasa el cursor para leer un mes y ver qué ocurría a la vez en otros países · pulsa una marca para abrir ese año · ordena por «fecha del pico» · cambia a contextos.</p>
-  <div class="frame" id="p-sis"></div>
-</section>
-
-<section data-view="episodios" hidden>
-  <p class="try"><b>Prueba:</b> abre un episodio y recórrelo con las flechas o deslizando · pulsa sobre la regla de fechas para saltar.</p>
-  <div id="p-epi"></div>
+<section data-view="msf-times">
+  <p class="try"><b>Prueba:</b> cambia de fecha · pasa al día siguiente · mira el 8 de marzo (28 noticias, 3 páginas), el 1 de enero (ninguna) y el 29 de febrero (la edición de 2024) · cambia el papel · abre el HTML o descarga el PDF.</p>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+  <div class="mt" id="p-times"></div>
 </section>
 
 <section data-view="mapa" hidden>
@@ -570,103 +335,23 @@ ul.req li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:
   <div class="frame" id="p-mapa"></div>
 </section>
 
-<section data-view="relacionadas" hidden>
-  <p class="try"><b>Prueba:</b> pasa el cursor por un punto para ver la noticia y sus enlaces · pulsa un punto para saltar a sus relacionadas · busca «ébola» para empezar por otra · desde cualquier ficha, «Ver relacionadas» trae aquí.</p>
-  <div class="frame" id="p-hilos"></div>
-</section>
-
-<section data-view="fecha" hidden>
-  <p class="try"><b>Prueba:</b> elige tu cumpleaños · pasa los cuatro primeros años · responde la pregunta · abre tu línea del tiempo completa · prueba con otra fecha.</p>
-  <div class="lm" id="p-lead">
-    <div class="lm-stage" tabindex="0" aria-label="Tu fecha en el mundo"></div>
-    <div class="lm-notes">
-      <div><p class="eyebrow">Formato de captación</p><h2>Tu fecha en el mundo</h2>
-        <p>No es otra forma de recorrer el archivo: es una pieza para quien no conoce a MSF y llega desde un anuncio en el móvil. Convierte el archivo en algo que habla de la persona: su fecha, año a año.</p></div>
-      <div><h3>Dónde iría la petición de datos</h3><ul>
-        <li><b>El correo, después de la pregunta.</b> La persona ya ha visto cuatro años y ha acertado o fallado; el resto de su línea del tiempo se abriría al dejarlo.</li>
-        <li><b>El móvil, dentro del resultado.</b> A cambio de un mensaje al año, el día de su fecha, con la noticia de ese día.</li>
-        <li>Aquí no hay formulario: el recorrido pasa de la pregunta al resultado para poder valorar solo la interacción.</li></ul></div>
-      <div><h3>Qué haría falta para hacerlo real</h3><ul>
-        <li>Un punto nuevo en la API: noticias por día y mes, sin año. Es una consulta, sin LLM.</li>
-        <li>El visto bueno de MSF: la pieza usa su nombre y sus noticias para captar datos.</li></ul></div>
-      <div><h3>Otras dos ideas que descarté</h3><ul>
-        <li><b>«¿En qué año pasó?»</b>: adivinar el año de un titular. Divierte y se comparte, pero el resultado es una puntuación, y por una puntuación nadie deja el móvil.</li>
-        <li><b>«Desde que eres socio»</b>: lo que ha pasado desde que alguien empezó a colaborar. Sirve para fidelizar a quien ya está, no para captar.</li></ul></div>
-    </div>
-  </div>
+<section data-view="sismografo" hidden>
+  <p class="try"><b>Prueba:</b> pasa el cursor para leer un mes y ver qué ocurría a la vez en otros países · pulsa una marca para abrir ese año · ordena por «fecha del pico» · cambia a contextos.</p>
+  <div class="frame" id="p-sis"></div>
 </section>
 
 <section data-view="crisis" hidden>
   <div id="p-crisis" style="display:flex;flex-direction:column;gap:34px"></div>
 </section>
 
-<section data-view="msf-times" hidden>
-  <p class="try"><b>Prueba:</b> cambia de fecha · pasa al día siguiente · mira el 8 de marzo (28 noticias, 3 páginas), el 1 de enero (ninguna) y el 29 de febrero (la edición de 2024) · cambia el papel · abre el HTML o descarga el PDF.</p>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-  <div class="mt" id="p-times"></div>
+<section data-view="episodios" hidden>
+  <p class="try"><b>Prueba:</b> abre un episodio y recórrelo con las flechas o deslizando · pulsa sobre la regla de fechas para saltar.</p>
+  <div id="p-epi"></div>
 </section>
 
-<section data-view="reflexion" hidden>
-  <div>
-    <h2>Preguntas que me he hecho, y lo que contesto</h2>
-    <div class="qa">
-      <div><h3>¿Para qué sirve esto si msf.es ya tiene una página de noticias?</h3><p>msf.es enseña lo último, con tres desplegables y paginación. No deja ver el tiempo. Lo que este archivo tiene de único es justo eso: cuándo, cuánto y durante cuánto. Si el frontend no hace el tiempo visible y manipulable, es una copia peor del original.</p></div>
-      <div><h3>¿Con qué pregunta llega cada persona?</h3><p>La periodista: «¿qué ha dicho MSF sobre Sudán desde abril de 2023?». Necesita filtro, rango, orden cronológico y un enlace que pueda citar. El equipo de MSF: «aquella nota de 2016 sobre los rescates». Necesita búsqueda que perdone tildes y saltar a un año. El socio o el curioso no trae pregunta: necesita una puerta de entrada. El estudiante quiere comparar.</p></div>
-      <div><h3>¿Qué se aprende aquí que una lista no enseña?</h3><p>La forma de cada crisis. Haití en 2010 es un pico de 59 noticias en siete meses. La República Democrática del Congo no desaparece ningún año. El Mediterráneo no existe hasta 2015. Palestina concentra 224 noticias entre octubre de 2023 y diciembre de 2025. Eso es conocimiento, y solo aparece al dibujar el tiempo.</p></div>
-      <div><h3>¿Qué mide en realidad el número de noticias?</h3><p>La atención pública de MSF, no la gravedad de una crisis. Hay que decirlo en la interfaz, junto a cada gráfico, para que nadie lea «más noticias» como «más sufrimiento».</p></div>
-      <div><h3>¿Dónde se lee la noticia?</h3><p>En msf.es. Aquí solo hay metadatos, así que la tarjeta tiene que bastar para decidir (título, fecha, país, resumen) y el enlace sale fuera. El detalle se abre en un panel lateral para no perder el sitio en la línea de tiempo.</p></div>
-      <div><h3>¿Qué hace que se sienta fluida?</h3><p>Que cada gesto tenga respuesta en menos de 100 ms. Arrastrar el tiempo no puede esperar a la red: el histograma son 275 números y se carga una vez. Los filtros muestran cuántas noticias hay antes de pulsar. El scroll no salta nunca: alturas fijas y hueco reservado para cada foto. Atrás devuelve al mismo punto. Todo el estado está en la URL.</p></div>
-      <div><h3>¿Y los datos imperfectos?</h3><p>646 noticias no tienen país (11 %), 549 no tienen resumen y muchas anteriores a 2010 no tienen foto. La tarjeta tiene que verse bien sin foto y sin resumen, y «Sin país asignado» debe ser un valor visible del filtro, no un agujero.</p></div>
-      <div><h3>¿Y el mapa?</h3><p>Un mapa quieto enseña dónde pero no cuándo, y por eso lo había descartado como portada. Con un cabezal de reproducción cambia: el tiempo pasa a ser el movimiento y se ve cómo la atención salta de Haití a Siria, al Mediterráneo, a Ucrania, a Palestina. Sigue sin servir para encontrar una noticia concreta, deja fuera las 646 sin país y obliga a colocar a mano lo que no es un país, como el «Mediterráneo».</p></div>
-      <div><h3>¿Qué aportan las noticias relacionadas?</h3><p>Son el único dato del archivo que une noticias por decisión de la redacción, no por coincidir en país o tema. 3.372 noticias tienen algún enlace y 2.875 forman una sola red conectada, así que dibujarla entera es ilegible. Lo que funciona es partir de una y mostrar su vecindad a dos pasos.</p></div>
-      <div><h3>¿Por qué un diario antiguo para «Tal día como hoy»?</h3><p>Una efeméride es una lista de fechas, y una lista no se comparte. Una portada sí: tiene jerarquía, se lee de un vistazo y se entiende sin instrucciones. El aire antiguo dice además lo que es, noticias de otros años, sin tener que explicarlo. Por eso esta pieza se sale a propósito del estilo de msf.es: papel sepia, tinta negra cálida y el rojo de MSF gastado, usado solo en los años, el filete de la cabecera y el país del mapa.</p></div>
-      <div><h3>¿Cómo se maqueta sola una portada?</h3><p>Sin medir nada y sin IA. Las noticias se ordenan con una regla fija: primero los aniversarios redondos (hace 5, 10, 15 años), después las que tienen foto, las que la redacción enlazó con más noticias y las de entradilla más larga, procurando que los huecos destacados sean de años distintos. Según cuántas haya se elige una de siete plantillas, y el cuerpo de cada titular depende de su número de letras. Hasta 22 noticias caben en la portada; con más, las que sobran pasan a una página interior, y eso ocurre 15 días al año. Cada edición lleva además un anuncio para hacerse socio/a, con textos de msf.es: nunca ocupa la fila de arriba y desplaza como mucho una noticia, que pasa a los breves o a la hemeroteca.</p></div>
-      <div><h3>¿Qué se pierde al componerla así?</h3><p>El texto se corta donde acaba su hueco: en las portadas llenas, la mayoría de las entradillas quedan a medias y remiten a msf.es. Solo hay metadatos, así que la portada es un sumario de titulares y entradillas, no un diario con artículos. Y la apertura la decide una regla, no un editor: el aniversario redondo no siempre es la noticia que más importó ese día.</p></div>
-      <div><h3>¿Y las fotos y los mapas de la portada?</h3><p>Las fotos siguen en msf.es: la portada solo las enlaza, enteras y en su proporción, nunca recortadas. Si en un hueco la foto no cabe a un tamaño digno, o no carga, ocupa su sitio un globo de atlas centrado en el país. Los 149 territorios del archivo tienen el suyo; los que no son un país, como el Mediterráneo o los Balcanes, llevan una marca en lugar de relleno. En este prototipo las fotos no se ven porque la página no puede cargar imágenes de fuera; en el HTML que se copia, sí.</p></div>
-      <div><h3>¿Cómo llega a ser un PDF?</h3><p>Cada edición es un único documento HTML en A3, con titulares, fotos y mapas enlazados a su noticia. Gotenberg lo abre con un navegador y lo imprime, y los enlaces siguen funcionando en el PDF. Está comprobado imprimiéndolo con Chromium; falta probarlo en el Gotenberg real, donde hay que confirmar la partición de palabras y que msf.es sirve las fotos a ese servidor.</p></div>
-      <div><h3>¿Qué he descartado?</h3><p>El scroll que secuestra la rueda, las animaciones en bucle que nadie ha pedido, la reproducción automática al entrar y cualquier resumen o agrupación hecha con IA.</p></div>
-    </div>
-  </div>
-
-  <div class="cols">
-    <div>
-      <h2>Lo que debe cumplir</h2>
-      <ul class="req">
-        <li>El tiempo siempre a la vista y arrastrable, sincronizado con la lista en los dos sentidos. <span class="tag ok">API lista</span></li>
-        <li>Filtros por país, contexto y tema con recuento previo, y búsqueda que ignora tildes. <span class="tag ok">API lista</span></li>
-        <li>Detalle en panel lateral con el hilo de noticias enlazadas y salida a msf.es. <span class="tag ok">API lista</span></li>
-        <li>Estado completo en la URL: cualquier vista se puede compartir y citar.</li>
-        <li>Lista virtualizada: 5.697 tarjetas sin que el navegador lo note.</li>
-        <li>Teclado completo: «/» busca, flechas recorren, Enter abre, Esc cierra.</li>
-        <li>Móvil de primera: la regleta de tiempo se maneja con el pulgar.</li>
-        <li>Fotos servidas desde msf.es con carga diferida y proporción fija; tarjeta digna sin foto.</li>
-        <li>Accesible: contraste AA, foco visible, movimiento reducido, cada gráfico con su lectura en texto.</li>
-        <li>Serie mensual por país y por contexto para el Sismógrafo. <span class="tag">falta endpoint</span></li>
-        <li>«Tal día como hoy»: noticias por día y mes, de cualquier año. <span class="tag ok">API lista</span></li>
-        <li>Episodios. <span class="tag">falta endpoint</span></li>
-        <li>MSF Times en PDF: enviar el HTML de la edición a Gotenberg y repartir el resultado. <span class="tag">falta el flujo</span></li>
-        <li>Coordenadas de cada territorio para el Mapa, y vecindad a dos pasos para Relacionadas. <span class="tag">falta endpoint</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Estilo de msf.es</h2>
-      <p class="prose">Sobrio y fotográfico. Blanco, negro y un único rojo que se reserva para lo que importa: el país, la acción principal y las flechas de los desplegables. Ninguna esquina redondeada, ninguna sombra.</p>
-      <div class="swatches" style="margin-bottom:14px">
-        <div class="sw"><b style="background:#ee0000"></b>#EE0000</div>
-        <div class="sw"><b style="background:#000"></b>#000000</div>
-        <div class="sw"><b style="background:#414141"></b>#414141</div>
-        <div class="sw"><b style="background:#efefef"></b>#EFEFEF</div>
-        <div class="sw"><b style="background:#fff"></b>#FFFFFF</div>
-      </div>
-      <ul class="req">
-        <li>Tipografía Atlas Grotesk: titular de página en peso ligero, titulares de tarjeta en negrita de 18 px. Es de pago; estos prototipos usan Schibsted Grotesk como sustituta.</li>
-        <li>Menú en mayúsculas de 13 px; botón principal rojo con texto blanco en mayúsculas.</li>
-        <li>Tarjeta: foto arriba, país en rojo con un pin, tipo de contenido a la derecha, titular debajo.</li>
-        <li>El título de página va sobre una etiqueta blanca encima de una foto a sangre.</li>
-        <li>MSF Times es la excepción buscada: seis tipografías de imprenta (gótica en la cabecera, didona en el titular, Caslon en el texto), papel sepia y rojo #B3352A en lugar de #EE0000.</li>
-      </ul>
-    </div>
-  </div>
+<section data-view="relacionadas" hidden>
+  <p class="try"><b>Prueba:</b> pasa el cursor por un punto para ver la noticia y sus enlaces · pulsa un punto para saltar a sus relacionadas · busca «ébola» para empezar por otra · desde cualquier ficha, «Ver relacionadas» trae aquí.</p>
+  <div class="frame" id="p-hilos"></div>
 </section>
 
 </div></main>
@@ -735,95 +420,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-open]'); 
 function fitCanvas(cv,h){ const dpr=window.devicePixelRatio||1, w=cv.clientWidth; if(h==null) h=cv.clientHeight;
   cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); return [g,w,h]; }
 
-/* ---------- A · Río ---------- */
-function initRio(root){
-  const HH=46, RH=116;
-  root.innerHTML=`<div class="bar">
-      <div class="field search"><input id="rio-q" type="search" placeholder="Buscar en títulos y resúmenes" aria-label="Buscar"></div>
-      <div class="field"><select id="rio-c" aria-label="Territorio"></select></div>
-      <div class="field"><select id="rio-x" aria-label="Contexto"></select></div>
-      <span class="count" id="rio-n"></span><button type="button" class="linkbtn" id="rio-clear" hidden>Quitar filtros</button>
-    </div>
-    <div class="rio">
-      <div class="rio-main"><div class="rio-pinned"><span id="rio-pm"></span><span id="rio-pc"></span></div>
-        <div class="rio-scroll" id="rio-scroll" tabindex="0" aria-label="Noticias, de la más reciente a la más antigua"><div class="rio-spacer"></div></div></div>
-      <div class="rail" id="rio-rail" aria-hidden="true"><canvas></canvas><div class="rail-win"></div><div class="rail-tip" hidden></div></div>
-    </div>`;
-  const st={q:'',c:-1,x:-1}, sc=$('#rio-scroll'), sp=$('.rio-spacer',root), rail=$('#rio-rail'), cv=$('canvas',rail), win=$('.rail-win',rail), tip=$('.rail-tip',rail);
-  const total=new Int32Array(MAXMI+1); N.forEach(n=>total[n.mi]++); const tmax=Math.max(...total);
-  let rows=[], offs=[], fcount=new Int32Array(MAXMI+1), active=-1, drawn='';
-  const match=(n,skip)=>(!st.q||n.q.includes(st.q))&&(skip==='c'||st.c<0||(st.c===999?!n.c.length:n.c.includes(st.c)))&&(skip==='x'||st.x<0||n.x.includes(st.x));
-  function fillSel(sel,names,all,counts,val,extra){
-    const idx=names.map((_,k)=>k).filter(k=>counts[k]||k===val).sort((a,b)=>names[a].localeCompare(names[b],'es'));
-    sel.innerHTML=`<option value="-1">${all}</option>`+idx.map(k=>`<option value="${k}">${esc(names[k])} (${nf(counts[k]||0)})</option>`).join('')+(extra||'');
-    sel.value=val;
-  }
-  function compute(){
-    const f=N.filter(n=>match(n)); fcount.fill(0); rows=[]; offs=[]; let y=0, last=-1, head=null;
-    for(const n of f){ fcount[n.mi]++;
-      if(n.mi!==last){ head={h:1,mi:n.mi,n:0}; rows.push(head); offs.push(y); y+=HH; last=n.mi; }
-      head.n++; rows.push({n,mi:n.mi}); offs.push(y); y+=RH; }
-    offs.push(y); sp.style.height=y+'px';
-    const cc=new Int32Array(C.length), xc=new Int32Array(X.length); let none=0;
-    for(const n of N){ if(match(n,'c')){ n.c.forEach(k=>cc[k]++); if(!n.c.length) none++; } if(match(n,'x')) n.x.forEach(k=>xc[k]++); }
-    fillSel($('#rio-c'),C,'Todos los territorios',cc,st.c,`<option value="999">Sin país asignado (${nf(none)})</option>`);
-    fillSel($('#rio-x'),X,'Todos los contextos',xc,st.x);
-    $('#rio-n').textContent=plural(f.length);
-    $('#rio-clear').hidden=!(st.q||st.c>=0||st.x>=0);
-    active=-1; drawn=''; sc.scrollTop=0; drawRail(); render();
-  }
-  function firstAt(top){ let lo=0,hi=rows.length-1; while(lo<hi){ const m=(lo+hi+1)>>1; if(offs[m]<=top) lo=m; else hi=m-1; } return lo; }
-  function render(){
-    if(!rows.length){ sp.innerHTML='<div class="empty"><p><b>Ninguna noticia coincide.</b></p><p>Prueba con otra palabra o quita un filtro.</p></div>'; sp.style.height='auto'; $('#rio-pm').textContent='Sin resultados'; $('#rio-pc').textContent=''; win.hidden=true; return; }
-    win.hidden=false;
-    const top=sc.scrollTop, h=sc.clientHeight, a=Math.max(0,firstAt(top)-3); let b=firstAt(top+h)+4; if(b>rows.length-1) b=rows.length-1;
-    const f=rows[firstAt(top+HH)]||rows[0], l=rows[Math.min(rows.length-1,firstAt(top+h-1))];
-    $('#rio-pm').textContent=fmtMi(f.mi); $('#rio-pc').textContent=plural(fcount[f.mi]);
-    const y1=yOf(f.mi), y2=yOf(l.mi-1); win.style.top=(y1-1)+'px'; win.style.height=Math.max(8,y2-y1+2)+'px';
-    const key=a+':'+b+':'+active; if(key===drawn) return; drawn=key;
-    let html='';
-    for(let k=a;k<=b;k++){ const r=rows[k];
-      if(r.h) html+=`<div class="mhead" style="top:${offs[k]}px;height:${HH}px"><span>${fmtMi(r.mi)}</span><span>${plural(r.n)}</span></div>`;
-      else { const n=r.n; html+=`<button type="button" class="row${k===active?' active':''}" data-open="${n.i}" tabindex="-1" style="top:${offs[k]}px;height:${RH}px">${n.img?`<span class="ph" ${shade(n.i)}></span>`:''}<span class="row-b"><span class="row-m">${pinHTML(n)}<time>${fmtD(n.d)}</time></span><span class="row-t">${esc(n.t)}</span>${n.s?`<span class="row-s">${esc(n.s)}</span>`:''}</span></button>`; } }
-    sp.innerHTML=html;
-  }
-  const PAD=10; let RHh=0;
-  const yOf=mi=>PAD+(MAXMI-mi)/(MAXMI-MINMI+1)*(RHh-2*PAD);
-  const miAt=y=>Math.max(MINMI,Math.min(MAXMI,MAXMI-Math.floor((y-PAD)/(RHh-2*PAD)*(MAXMI-MINMI+1))));
-  function drawRail(){
-    const [g,w,h]=fitCanvas(cv); RHh=h; g.clearRect(0,0,w,h);
-    const lx=w>60?34:26, bw=w-lx-6, mh=(h-2*PAD)/(MAXMI-MINMI+1), bh=Math.max(1,mh-0.6);
-    g.font='10.5px '+getComputedStyle(document.body).fontFamily; g.textBaseline='middle';
-    const step=mh*12>=22?1:mh*12>=11?2:5;
-    for(let y=miY(MINMI)+1;y<=miY(MAXMI);y++){ const yy=yOf((y-2004)*12-1); g.fillStyle='#ececea'; g.fillRect(lx-4,yy,w,1);
-      if(y%step===0){ g.fillStyle='#696969'; g.fillText(w>60?y:"'"+String(y).slice(2),4,yy+mh*6); } }
-    for(let mi=MINMI;mi<=MAXMI;mi++){ const y=yOf(mi);
-      g.fillStyle='#d4d4d2'; g.fillRect(lx,y,Math.max(total[mi]?1:0,total[mi]/tmax*bw),bh);
-      if(fcount[mi]){ g.fillStyle='#ee0000'; g.fillRect(lx,y,Math.max(1.5,fcount[mi]/tmax*bw),bh); } }
-  }
-  function jump(e){ const r=rail.getBoundingClientRect(), y=e.clientY-r.top, mi=miAt(y);
-    tip.hidden=false; tip.style.top=Math.max(12,Math.min(RHh-12,y))+'px'; tip.textContent=`${MESC[miM(mi)]} ${miY(mi)} · ${nf(fcount[mi])}`;
-    if(e.buttons||e.type==='pointerdown'){ let k=rows.findIndex(r=>r.mi<=mi); if(k<0) k=rows.length-1; sc.scrollTop=offs[k]; } }
-  rail.addEventListener('pointerdown',e=>{rail.setPointerCapture(e.pointerId); jump(e);});
-  rail.addEventListener('pointermove',jump);
-  rail.addEventListener('pointerleave',()=>tip.hidden=true); rail.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') tip.hidden=true; });
-  let raf=0; sc.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;render();}); },{passive:true});
-  sc.addEventListener('keydown',e=>{
-    const dn=e.key==='ArrowDown'||e.key==='j', up=e.key==='ArrowUp'||e.key==='k';
-    if(dn||up){ e.preventDefault(); let k=active<0?firstAt(sc.scrollTop+HH)-(dn?1:0):active;
-      do{ k+=dn?1:-1; }while(rows[k]&&rows[k].h); if(!rows[k]) return; active=k;
-      if(offs[k]<sc.scrollTop+HH) sc.scrollTop=offs[k]-HH; else if(offs[k]+RH>sc.scrollTop+sc.clientHeight) sc.scrollTop=offs[k]+RH-sc.clientHeight; render(); }
-    else if(e.key==='Enter'&&rows[active]) openDetail(rows[active].n.i);
-  });
-  let t=0; $('#rio-q').addEventListener('input',e=>{ clearTimeout(t); t=setTimeout(()=>{st.q=norm(e.target.value.trim()); compute();},90); });
-  $('#rio-c').onchange=e=>{st.c=+e.target.value; compute();}; $('#rio-x').onchange=e=>{st.x=+e.target.value; compute();};
-  $('#rio-clear').onclick=()=>{st.q='';st.c=-1;st.x=-1;$('#rio-q').value='';compute();};
-  document.addEventListener('keydown',e=>{ if(e.key==='/'&&!root.closest('section').hidden&&!/INPUT|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); $('#rio-q').focus(); } });
-  new ResizeObserver(()=>{drawRail(); drawn=''; render();}).observe(rail);
-  compute();
-}
-
-/* ---------- B · Sismógrafo ---------- */
+/* ---------- Sismógrafo ---------- */
 function initSis(root){
   const M0=12, NM=MAXMI-M0+1, AX=24, RH=22, NR=28;
   root.innerHTML=`<div class="bar">
@@ -889,7 +486,7 @@ function initSis(root){
   new ResizeObserver(draw).observe($('.sis-cv',root)); draw(); panel();
 }
 
-/* ---------- C · Episodios ---------- */
+/* ---------- Episodios ---------- */
 function initEpi(root){
   const perLabel=(a,b)=>miY(a)===miY(b)?(a===b?`${MES[miM(a)]} de ${miY(a)}`:`${MES[miM(a)]}–${MES[miM(b)]} de ${miY(a)}`):`${MESC[miM(a)]} ${miY(a)} – ${MESC[miM(b)]} ${miY(b)}`;
   const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -948,7 +545,7 @@ const cardNews=n=>`<div class="hc-m">${pinHTML(n)}<time>${fmtD(n.d)}</time></div
 addEventListener('scroll',hideCard,{passive:true,capture:true});
 const ADJ=N.map((n,i)=>new Set([...n.r,...INC[i]]));
 
-/* ---------- D · Mapa ---------- */
+/* ---------- Mapa ---------- */
 function initMapa(root){
   if(!window.d3||!GEO){ root.innerHTML='<div class="empty">No se ha podido cargar el mapa. Recarga la página.</div>'; return; }
   const ICON_PLAY='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>', ICON_PAUSE='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z" fill="currentColor"/></svg>';
@@ -1058,7 +655,7 @@ function initMapa(root){
   compute(); size();
 }
 
-/* ---------- E · Relacionadas ---------- */
+/* ---------- Relacionadas ---------- */
 let hiloApi=null, pendingHilo=null;
 function initHilos(root){
   const CAP=46, LH=54, TOP=28;
@@ -1130,101 +727,7 @@ function initHilos(root){
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-hilo]'); if(!b) return; const i=+b.dataset.hilo; closeDetail();
   if(hiloApi&&location.hash==='#relacionadas'){ hiloApi(i); window.scrollTo(0,0); } else { pendingHilo=i; location.hash='relacionadas'; } });
 
-/* ---------- F · Tu fecha (captación) ---------- */
-function initLead(root){
-  const DAY=864e5, FREE=4, tOf=n=>Date.UTC(n.y,+n.d.slice(5,7)-1,+n.d.slice(8));
-  const T=N.map(tOf), LAST=T[0], byY={}; N.forEach(n=>(byY[n.y]||(byY[n.y]=[])).push(n.i));
-  const geoOK=!!(window.d3&&GEO); let land=null,P=[],proj=null;
-  if(geoOK){ const feats=GEO.f.map(f=>({type:'Feature',properties:{name:f.n},geometry:{type:'MultiPolygon',coordinates:f.g}}));
-    land={type:'FeatureCollection',features:feats}; const byName=new Map(feats.map(f=>[f.properties.name,f]));
-    P=C.map((_,k)=>{ const m=GEO.m[k], f=m[0]?byName.get(m[0]):null; return m[1]!=null?[m[2],m[1]]:(f?d3.geoCentroid(f):null); }); proj=d3.geoNaturalEarth1(); }
-  const now=new Date(), st={d:now.getDate(),m:now.getMonth(),step:'intro',i:0,picks:[],nearN:0,tally:[],quiz:null,guess:-1,email:false,phone:false,err:''};
-  const stage=root.querySelector('.lm-stage');
-  const fecha=()=>`${st.d} de ${MES[st.m]}`;
-  const dimM=m=>[31,29,31,30,31,30,31,31,30,31,30,31][m];
-  function compute(){
-    st.picks=[]; const cnt=new Map(); st.nearN=0;
-    for(let y=N[0].y;y>=2004;y--){ const t=Date.UTC(y,st.m,st.d); if(t>LAST+3*DAY) continue; let best=null,bs=1e9;
-      for(const yy of [y-1,y,y+1]) for(const i of (byY[yy]||[])){ const df=Math.round((T[i]-t)/DAY), a=Math.abs(df); if(a>15) continue;
-        if(a<=3){ st.nearN++; N[i].c.forEach(k=>cnt.set(k,(cnt.get(k)||0)+1)); }
-        const s=a*10+(N[i].c.length?0:4)+(N[i].s?0:2); if(s<bs){bs=s;best={y,i,df};} }
-      if(best) st.picks.push(best); }
-    st.tally=[...cnt].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
-    st.quiz=st.tally.length>=3&&st.tally[0][1]>st.tally[1][1]?st.tally.slice(0,3).sort((a,b)=>C[a[0]].localeCompare(C[b[0]],'es')):null;
-    st.guess=-1;
-  }
-  const whenTxt=p=>`${fmtD(N[p.i].d)} · ${p.df===0?'ese mismo día':`${Math.abs(p.df)} ${Math.abs(p.df)===1?'día':'días'} ${p.df>0?'después':'antes'}`}`;
-  function mini(cv,ks,hi){ if(!cv) return; if(!geoOK){ cv.hidden=true; return; }
-    const w0=cv.clientWidth, [g,w,h]=fitCanvas(cv,Math.round(w0*0.48)); proj.fitExtent([[2,2],[w-2,h-2]],land);
-    const path=d3.geoPath(proj,g); g.clearRect(0,0,w,h); g.beginPath(); path(land); g.fillStyle='#e3e1dd'; g.fill();
-    for(const k of ks){ const ll=P[k]; if(!ll) continue; const [x,y]=proj(ll); const on=hi==null||k===hi;
-      if(on&&hi!=null){ g.beginPath(); g.arc(x,y,13,0,7); g.strokeStyle='#ee0000'; g.lineWidth=1.5; g.stroke(); }
-      g.beginPath(); g.arc(x,y,on?5:3.5,0,7); g.fillStyle=on?'#ee0000':'#000'; g.fill(); } }
-  const steps=()=>FREE+1, prog=k=>`<div class="lm-prog" aria-hidden="true">${Array.from({length:steps()},(_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>`;
-  function render(focus){
-    let h='';
-    if(st.step==='intro'){
-      h=`<div class="lm-body"><p class="eyebrow">Tu fecha en el mundo</p>
-        <h2>¿Qué pasaba en el mundo el día de tu cumpleaños?</h2>
-        <p style="color:var(--ink2)">Elige un día. Te enseñamos qué contaba Médicos Sin Fronteras alrededor de esa fecha, año a año, desde 2004.</p>
-        <div class="lm-row"><div class="field"><select id="lm-d" aria-label="Día">${Array.from({length:dimM(st.m)},(_,j)=>`<option value="${j+1}"${j+1===st.d?' selected':''}>${j+1}</option>`).join('')}</select></div>
-          <div class="field" style="flex:2 1 0"><select id="lm-m" aria-label="Mes">${MES.map((m,j)=>`<option value="${j}"${j===st.m?' selected':''}>${m}</option>`).join('')}</select></div></div>
-        <p class="lm-note">No hace falta el año. Sirve cualquier fecha que te importe: un cumpleaños, un aniversario, el día que nació alguien.</p>
-        <div class="lm-foot"><span></span><button type="button" class="btn" data-go="start">Ver mi fecha →</button></div></div>`;
-    } else if(st.step==='story'){
-      const p=st.picks[st.i], n=N[p.i];
-      h=prog(st.i)+`<div class="lm-body"><p class="eyebrow">Tu ${fecha()} · ${st.i+1} de ${st.picks.length}</p>
-        <div class="lm-year">${p.y}</div><p class="lm-when">${whenTxt(p)}</p>
-        <canvas class="lm-map" role="img" aria-label="Mapa: ${n.c.length?esc(C[n.c[0]]):'sin país asignado'}"></canvas>
-        <div>${pinHTML(n)}</div><h3>${esc(n.t)}</h3>${n.s?`<p style="color:var(--ink2);font-size:14.5px">${esc(n.s)}</p>`:''}
-        <p><button type="button" class="linkbtn" data-open="${p.i}">Ver la noticia</button></p>
-        <div class="lm-foot"><button type="button" class="btn ghost" data-go="prev">← Atrás</button><button type="button" class="btn" data-go="next">Siguiente →</button></div></div>`;
-    } else if(st.step==='quiz'){
-      const top=st.tally[0], done=st.guess>=0;
-      h=prog(FREE)+`<div class="lm-body"><p class="eyebrow">Antes de seguir</p>
-        <h2>¿Qué país aparece más veces alrededor de tu ${fecha()}?</h2>
-        <p style="color:var(--ink2)">En 22 años, MSF publicó ${plural(st.nearN)} en la semana de tu fecha.</p>
-        <div class="lm-opts">${st.quiz.map(([k,c])=>`<button type="button" class="lm-opt${done?(k===top[0]?' ok':(k===st.guess?' ko':'')):''}" data-guess="${k}"${done?' disabled':''}>${esc(C[k])}${done?`<span>${plural(c)}</span>`:''}</button>`).join('')}</div>
-        ${done?`<p><b>${st.guess===top[0]?'Sí.':'No.'}</b> ${esc(C[top[0]])} aparece en ${plural(top[1])} de esa semana. El número mide la atención pública de MSF, no la gravedad de una crisis.</p>`:''}
-        <div class="lm-foot"><button type="button" class="btn ghost" data-go="prev">← Atrás</button>${done?'<button type="button" class="btn" data-go="next">Siguiente →</button>':'<span></span>'}</div></div>`;
-    } else {
-      const ks=[...new Set(st.picks.flatMap(p=>N[p.i].c.slice(0,1)))], top=st.tally[0];
-      h=`<div class="lm-body"><p class="eyebrow">Tu línea del tiempo</p>
-        <h2>${fecha()}, de ${st.picks[st.picks.length-1].y} a ${st.picks[0].y}</h2>
-        <canvas class="lm-map" role="img" aria-label="Mapa con los países de tu línea del tiempo"></canvas>
-        <div class="lm-stats"><div><b>${st.picks.length}</b>años con una noticia cerca de tu fecha</div><div><b>${ks.length}</b>países distintos</div><div><b>${top?nf(top[1]):0}</b>${top?`noticias sobre ${esc(C[top[0]])} esa semana, el país más repetido`:''}</div></div>
-        <div class="lm-list">${st.picks.map(p=>{const n=N[p.i];return `<button type="button" class="item" data-open="${p.i}"><time><b style="color:var(--ink)">${p.y}</b></time><span>${pinHTML(n)}<span style="display:block">${esc(n.t)}</span></span></button>`;}).join('')}</div>
-        <div class="lm-foot"><button type="button" class="linkbtn" data-go="reset">Probar con otra fecha</button><span></span></div></div>`;
-    }
-    stage.innerHTML=h;
-    const cv=stage.querySelector('.lm-map');
-    if(cv){ if(st.step==='story'){ const n=N[st.picks[st.i].i]; mini(cv,n.c.slice(0,1),n.c[0]); } else mini(cv,[...new Set(st.picks.flatMap(p=>N[p.i].c.slice(0,1)))],null); }
-    if(focus){ stage.scrollIntoView({block:'nearest'}); const f=stage.querySelector('.lm-foot .btn:not(.ghost)'); if(f) f.focus({preventScroll:true}); }
-  }
-  function go(a){
-    st.err='';
-    const free=Math.min(FREE,st.picks.length);
-    if(a==='start'){ compute(); if(!st.picks.length){ return; } st.i=0; st.step='story'; }
-    else if(a==='reset'){ st.step='intro'; }
-    else if(a==='next'){
-      if(st.step==='story'){ if(st.i<free-1) st.i++; else st.step=st.quiz?'quiz':'gate'; }
-      else if(st.step==='quiz') st.step='gate'; }
-    else if(a==='prev'){
-      if(st.step==='story'){ if(st.i>0) st.i--; else st.step='intro'; }
-      else if(st.step==='quiz'){ st.step='story'; st.i=free-1; }
-      else if(st.step==='gate'){ if(st.quiz) st.step='quiz'; else { st.step='story'; st.i=free-1; } } }
-    if(st.step==='gate') st.step='result';
-    render(true);
-  }
-  stage.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b){ go(b.dataset.go); return; }
-    const g=e.target.closest('[data-guess]'); if(g&&st.guess<0){ st.guess=+g.dataset.guess; render(true); } });
-  stage.addEventListener('change',e=>{ if(e.target.id==='lm-m'){ st.m=+e.target.value; st.d=Math.min(st.d,dimM(st.m)); render(); stage.querySelector('#lm-m').focus(); } else if(e.target.id==='lm-d') st.d=+e.target.value; });
-  stage.addEventListener('keydown',e=>{ if(e.target.closest('input,select')) return; if(e.key==='ArrowRight'&&(st.step==='story'||(st.step==='quiz'&&st.guess>=0))){ e.preventDefault(); go('next'); } else if(e.key==='ArrowLeft'&&st.step!=='intro'&&st.step!=='result'){ e.preventDefault(); go('prev'); } });
-  addEventListener('resize',()=>{ if(!root.closest('[hidden]')) render(); });
-  render();
-}
-
-/* ---------- G · Crisis olvidadas (test + ficha) ---------- */
+/* ---------- Crisis olvidadas (ficha) ---------- */
 function initCrisis(root){
   const Y0=2005, Y1=N[0].y, NY=Y1-Y0+1, M0=12, CUT=`${Y1-1}${N[0].d.slice(4)}`;
   const YR=C.map(()=>new Int32Array(NY)), MO=C.map(()=>new Int32Array(MAXMI+1)), TOT=new Int32Array(C.length), L12=new Int32Array(C.length);
@@ -1232,22 +735,8 @@ function initCrisis(root){
   const yrsOn=k=>YR[k].reduce((a,v)=>a+(v>0),0), peakY=k=>{ let b=0; YR[k].forEach((v,i)=>{ if(v>YR[k][b]) b=i; }); return Y0+b; };
   const K=name=>C.indexOf(name);
   const LIST=['República Democrática del Congo','Sudán','Sudán del Sur','República Centroafricana','Yemen','Etiopía','Somalia','Haití','Nigeria','Afganistán','Chad','Níger'].map(K).filter(k=>k>=0);
-  const Q=[
-    {q:'¿De cuál de estos países ha publicado MSF más noticias en 22 años?', o:['Haití','República Democrática del Congo','Siria','Ucrania']},
-    {q:'¿En qué año publicó MSF más noticias sobre República Centroafricana?', o:['2008','2014','2019','2023']},
-    {q:'¿De cuál de estos países hay noticias de MSF todos los años desde 2005?', o:['Etiopía','Irak','Siria','Ucrania']}];
-  const rca=K('República Centroafricana');
-  Q[0].ok=Q[0].o.reduce((b,o)=>TOT[K(o)]>TOT[K(b)]?o:b); Q[1].ok=String(peakY(rca)); Q[2].ok=Q[2].o.find(o=>yrsOn(K(o))===NY);
-  const st={a:[null,null,null],k:K(Q[0].ok),y:0}; st.y=peakY(st.k);
-  root.innerHTML=`<div class="cr-step"><p class="eyebrow">Paso 1 · En el anuncio</p><h2>El test, dentro del formulario de Meta</h2>
-      <p class="prose muted">Tres preguntas con desplegable, que es lo que admite el formulario. En Meta irían seguidas del nombre y el teléfono; aquí no se piden.</p>
-      <div class="cr-form"><span class="cr-tag">Formulario de Meta (simulado)</span><h3>¿Cuánto sabes de las crisis olvidadas?</h3>
-        ${Q.map((q,i)=>`<div class="cr-q"><label for="cr-q${i}">${i+1}. ${q.q}</label><div class="field"><select id="cr-q${i}" data-q="${i}"><option value="">Elige una respuesta</option>${q.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div></div>`).join('')}
-        <button type="button" class="btn" id="cr-go" disabled>Ver las respuestas</button>
-        <button type="button" class="linkbtn" id="cr-skip" style="justify-self:start">Ir al contenido sin responder</button></div></div>
-    <div class="cr-step" id="cr-lm" hidden><p class="eyebrow">Paso 2 · Después del formulario</p><h2>Las respuestas, y lo que hay detrás de cada una</h2>
-      <div class="cr-ans" id="cr-ans"></div>
-      <h2 style="margin-top:14px">Sigue una crisis a lo largo del tiempo</h2>
+  const st={k:K('República Democrática del Congo'),y:0}; st.y=peakY(st.k);
+  root.innerHTML=`<div class="cr-step"><h2>Sigue una crisis a lo largo del tiempo</h2>
       <p class="try"><b>Prueba:</b> cambia de crisis · lee las fases y pulsa una · pulsa o arrastra sobre la banda para elegir un año · pulsa un hito numerado · con el foco en la banda, flechas ← →.</p>
       <div class="frame" id="cr-ficha"><div class="hil-starts" id="cr-chips"></div><div class="cr-head" id="cr-head"></div>
         <div class="cr-band"><canvas id="cr-cv" tabindex="0" role="slider" aria-label="Año" aria-valuemin="${Y0}" aria-valuemax="${Y1}"></canvas><div class="cr-strip" id="cr-strip" aria-hidden="true"></div></div>
@@ -1255,27 +744,6 @@ function initCrisis(root){
         <div class="cr-cols"><div><div class="cr-ch">Hitos <span>· los meses con más noticias</span></div><div id="cr-hitos"></div></div>
           <div><div class="cr-ch" id="cr-yh"></div><div class="cr-list" id="cr-list"></div></div></div>
         <div class="legend">Una crisis es aquí un país. La franja de color bajo la banda marca el tema dominante de cada año. Las barras cuentan las noticias que MSF publicó cada mes: miden su atención pública, no la gravedad de lo que ocurría. Los hitos se eligen por regla: los meses con más noticias y, dentro de cada uno, la noticia que la redacción enlazó más veces.</div></div></div>`;
-  const bars=(k,mx,pk)=>`<div class="cr-bars${pk!=null?' tall':''}">${Array.from(YR[k],(v,i)=>`<i${Y0+i===pk?' class="pk"':''} style="height:${v?Math.max(4,v/mx*100):0}%" title="${Y0+i}: ${v}"></i>`).join('')}</div>`;
-  const AX=`<div class="cr-ax"><span>${Y0}</span><span>${Y1}</span></div>`;
-  const res=i=>{ const q=Q[i], a=st.a[i]; return `<p class="cr-res">Respuesta: <b>${esc(q.ok)}</b>${a?`<span class="you"> · Tú elegiste ${esc(a)}${a===q.ok?', y es correcto':''}</span>`:''}</p>`; };
-  function answers(){
-    const o0=Q[0].o.map(K), mx0=Math.max(...o0.map(k=>Math.max(...YR[k]))), k0=K(Q[0].ok), o2=Q[2].o.map(K), k2=K(Q[2].ok), py=peakY(rca), pv=YR[rca][py-Y0];
-    const all=C.filter((_,k)=>yrsOn(k)===NY).length;
-    const best=N.filter(n=>n.y===py&&n.c.includes(rca)).reduce((b,n)=>ADJ[n.i].size>=ADJ[b.i].size?n:b);
-    $('#cr-ans').innerHTML=`<div class="cr-a"><p class="eyebrow">Pregunta 1</p><h3>${Q[0].q}</h3>${res(0)}
-        <div class="cr-rows">${[...o0].sort((a,b)=>TOT[b]-TOT[a]).map(k=>`<div class="cr-row${k===k0?' ok':''}"><div class="cr-rh"><span>${esc(C[k])}</span><span>${nf(TOT[k])}</span></div>${bars(k,mx0)}</div>`).join('')}</div>${AX}
-        <p>${esc(C[k0])} suma ${plural(TOT[k0])} y no hay un solo año sin ninguna. En los últimos doce meses, ${L12[k0]}.</p>
-        <button type="button" class="btn ghost" data-ficha="${k0}">Ver esta crisis</button></div>
-      <div class="cr-a"><p class="eyebrow">Pregunta 2</p><h3>${Q[1].q}</h3>${res(1)}
-        ${bars(rca,pv,py)}${AX}
-        <p>En ${py} fueron ${plural(pv)}, casi una por semana. En los últimos doce meses, ${L12[rca]}. El número cuenta lo que MSF publicó, no lo que ocurría.</p>
-        <p class="small"><button type="button" class="linkbtn" data-open="${best.i}">${esc(best.t)}</button> <span class="muted">(${fmtD(best.d)})</span></p>
-        <button type="button" class="btn ghost" data-ficha="${rca}">Ver esta crisis</button></div>
-      <div class="cr-a"><p class="eyebrow">Pregunta 3</p><h3>${Q[2].q}</h3>${res(2)}
-        <div class="cr-rows">${[...o2].sort((a,b)=>yrsOn(b)-yrsOn(a)).map(k=>`<div class="cr-row${k===k2?' ok':''}"><div class="cr-rh"><span>${esc(C[k])}</span><span>${yrsOn(k)} de ${NY} años</span></div><div class="cr-cells">${Array.from(YR[k],(v,i)=>`<i class="${v?'on':''}" title="${Y0+i}: ${v}"></i>`).join('')}</div></div>`).join('')}</div>${AX}
-        <p>Solo ${all} países del archivo tienen noticias los ${NY} años. ${esc(C[k2])} es uno de ellos, con ${plural(TOT[k2])} en total.</p>
-        <button type="button" class="btn ghost" data-ficha="${k2}">Ver esta crisis</button></div>`;
-  }
   /* fases: grupo de tema dominante por año */
   const GN=['Conflicto y violencia','Desplazamiento y migración','Desastres naturales','Desnutrición','Enfermedades y epidemias','Otros temas','Pocas noticias: menos de cinco al año'];
   const GS=['background:#000','background:#696969','background:#ee0000','background:#b5b3ae','background:#fff;border:1px solid #000','background:#e6e4e0','background:none;border-bottom:1px dotted #696969'];
@@ -1339,30 +807,13 @@ function initCrisis(root){
   cv.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){ e.preventDefault(); setY(Math.max(Y0,st.y-1)); } else if(e.key==='ArrowRight'){ e.preventDefault(); setY(Math.min(Y1,st.y+1)); } });
   root.addEventListener('click',e=>{
     const c=e.target.closest('[data-k]'); if(c){ ficha(+c.dataset.k); return; }
-    const f=e.target.closest('[data-ficha]'); if(f){ ficha(+f.dataset.ficha); $('#cr-ficha').scrollIntoView({behavior:'smooth',block:'start'}); return; }
     const p=e.target.closest('.cr-phase'); if(p){ setY(+p.dataset.y); return; }
-    const h=e.target.closest('[data-h]'); if(h){ const hh=hitos[+h.dataset.h]; setY(miY(hh.mi)); openDetail(hh.i); return; }
-    if(e.target.id==='cr-go'||e.target.id==='cr-skip'){ if(e.target.id==='cr-skip'){ st.a=[null,null,null]; } $('#cr-lm').hidden=false; answers(); ficha(st.k,true); $('#cr-lm').scrollIntoView({behavior:'smooth',block:'start'}); } });
-  root.addEventListener('change',e=>{ const s=e.target.closest('[data-q]'); if(!s) return; st.a[+s.dataset.q]=s.value||null; $('#cr-go').disabled=st.a.some(a=>!a); if(!$('#cr-lm').hidden) answers(); });
-  addEventListener('resize',()=>{ if(!root.closest('[hidden]')&&!$('#cr-lm').hidden) draw(); });
+    const h=e.target.closest('[data-h]'); if(h){ const hh=hitos[+h.dataset.h]; setY(miY(hh.mi)); openDetail(hh.i); return; } });
+  addEventListener('resize',()=>{ if(!root.closest('[hidden]')) draw(); });
+  ficha(st.k,true);
 }
 
-/* ---------- puntuaciones ---------- */
-const SC=[
-  ['Encontrar una noticia concreta',5,3,2,2,3],
-  ['Entender cómo evoluciona una crisis',3,5,4,4,4],
-  ['Se entiende sin instrucciones',5,3,4,5,3],
-  ['Uso en el móvil',5,3,4,3,3],
-  ['Fluidez que se puede garantizar',5,4,4,4,4],
-  ['Aporta algo que msf.es no tiene',3,5,4,5,5],
-];
-const dots=v=>`<span class="dots" role="img" aria-label="${v} de 5">${'●'.repeat(v)}<i>${'●'.repeat(5-v)}</i></span>`;
-$('#scores').innerHTML=SC.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${dots(v)}</td>`).join('')}</tr>`).join('')+
- `<tr><td>Riesgo editorial</td><td>Bajo</td><td>Bajo, si se explica qué mide</td><td>Alto: una regla decide qué es un «episodio»</td><td>Medio: las noticias sin país no se ven</td><td>Bajo: los enlaces son de la redacción</td></tr>
-  <tr><td>Qué falta en la API</td><td>Nada</td><td>Serie mensual por país y por contexto</td><td>Episodios («tal día como hoy» ya existe)</td><td>Serie mensual por país y coordenadas</td><td>Vecindad a dos pasos</td></tr>
-  <tr><td>Esfuerzo de construcción</td><td>Medio</td><td>Medio</td><td>Medio-alto</td><td>Medio-alto: librería de mapas</td><td>Medio</td></tr>`;
-
-/* ---------- H · MSF Times ---------- */
+/* ---------- MSF Times ---------- */
 /* Every edition is the HTML the backend renders (tools/artifact-msf-times/build.py), loaded by
    month and shown as it is in an iframe: nothing of the front page is computed here. This tab is
    the only UI of MSF Times (the Astro app has no page for it), in plain JS. */
@@ -1537,9 +988,9 @@ function initTimes(root){
 }
 
 /* ---------- pestañas ---------- */
-const INIT={rio:()=>initRio($('#p-rio')),sismografo:()=>initSis($('#p-sis')),episodios:()=>initEpi($('#p-epi')),mapa:()=>initMapa($('#p-mapa')),relacionadas:()=>initHilos($('#p-hilos')),fecha:()=>initLead($('#p-lead')),crisis:()=>initCrisis($('#p-crisis')),'msf-times':()=>initTimes($('#p-times'))}, done={};
+const INIT={sismografo:()=>initSis($('#p-sis')),episodios:()=>initEpi($('#p-epi')),mapa:()=>initMapa($('#p-mapa')),relacionadas:()=>initHilos($('#p-hilos')),crisis:()=>initCrisis($('#p-crisis')),'msf-times':()=>initTimes($('#p-times'))}, done={};
 function route(){
-  let v=location.hash.slice(1); if(!document.querySelector(`[data-view="${v}"]`)) v='resumen';
+  let v=location.hash.slice(1); if(!document.querySelector(`[data-view="${v}"]`)) v='msf-times';
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(INIT[v]&&!done[v]){ done[v]=1; INIT[v](); }

@@ -1,4 +1,4 @@
-"""Builds the "H · MSF Times" tab of the prototype artifact from the backend's own renderer.
+"""Builds the "MSF Times" tab of the prototype artifact from the backend's own renderer.
 
 Every edition of YEAR is rendered by the real use case (GetEdition + JinjaFrontPageRenderer) from
 the database of APP_DATABASE_URL (read only), in sepia and white paper, and stored in a few JSON
@@ -54,8 +54,6 @@ SKELETON = (
 YEAR = 2026
 # A day that YEAR lacks is printed from the last year that has it, so its news are not lost.
 LEAP_DAY = date(2024, 2, 29)
-# Most stories a front page holds (the dense template of domain/front_page.py, with its advert).
-FRONT_PAGE_MAX = 22
 # Published paths, relative to the page.
 ASSETS = "msf-times/assets/"
 EDITIONS = "msf-times/editions/"
@@ -66,41 +64,29 @@ SUPPORT_DIR = "msf-times"
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
 DEFAULT_PORT = 5432
 
-SUMMARY = """  <div class="reco">
-    <p class="eyebrow">Aparte: para imprimir y compartir</p>
-    <h2>H · MSF Times</h2>
-    <p>«Tal día como hoy» convertido en la portada de un diario antiguo. Se elige una fecha y la página se compone sola con lo que msf.es publicó ese día en otros años: titular, entradilla, foto y un globo que sitúa el país, y un anuncio para hacerse socio/a. {typical}</p>
-    <p>No es otra forma de recorrer el archivo: es una pieza diaria que se puede enviar, imprimir o colgar. Cada edición de esta pestaña es el HTML en A3 que genera el backend, el mismo que saldrá en PDF al pasarlo por Gotenberg.</p>
-    <p><a class="btn" href="#msf-times">Abrir prototipo</a></p>
-  </div>
-
-"""
-SECTION = """<section data-view="msf-times" hidden>
+SECTION = """<section data-view="msf-times">
   <p class="try"><b>Prueba:</b> cambia de fecha · pasa al día siguiente · mira el {busiest}, el {empty} y el 29 de febrero (la edición de 2024) · cambia el papel · abre el HTML o descarga el PDF.</p>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
   <div class="mt" id="p-times"></div>
-</section>
-
-"""
-# Text of the Reflexión view, written for the JavaScript engine: (old, new).
-EDITS = [
-    (
-        r"Hasta 23 noticias caben en la portada; con 24 o más, las que sobran pasan a una página interior, y eso ocurre ocho días al año\.",
-        "Hasta {front} noticias caben en la portada; con más, las que sobran pasan a una página interior, y eso ocurre {inside} al año. Cada edición lleva además un anuncio para hacerse socio/a, con textos de msf.es: nunca ocupa la fila de arriba y desplaza como mucho una noticia, que pasa a los breves o a la hemeroteca.",
-    ),
-]
-
-_JS_START = "/* MSF Times engine for the prototype artifact"
-_JS_NEW_START = "/* ---------- H · MSF Times ---------- */"
-_JS_END = "/* ---------- pestañas ---------- */"
-_CSS_START = "/* H · MSF Times (constructor de «Tal día como hoy») */"
-_CSS_END = "@media (prefers-reduced-motion:reduce)"
-_SUMMARY_START = (
-    '  <div class="reco">\n    <p class="eyebrow">Aparte: para imprimir y compartir</p>'
+</section>"""
+# Where the tab's CSS and JS start: the current comment first, then the ones older saved copies
+# of the artifact may still carry (tabs used to be lettered; the first engine had its own header).
+_JS_STARTS = (
+    "/* ---------- MSF Times ---------- */",
+    "/* ---------- H · MSF Times ---------- */",
+    "/* MSF Times engine for the prototype artifact",
 )
-_SUMMARY_END = '  <div class="reco">\n    <p class="eyebrow">Mi recomendación</p>'
-_SECTION_START = '<section data-view="msf-times" hidden>'
-_SECTION_END = '<section data-view="reflexion" hidden>'
+_JS_END = "/* ---------- pestañas ---------- */"
+_CSS_STARTS = (
+    "/* MSF Times */",
+    "/* H · MSF Times */",
+    "/* H · MSF Times (constructor de «Tal día como hoy») */",
+)
+_CSS_END = "@media (prefers-reduced-motion:reduce)"
+# The tab is the default view (no ``hidden``); it is replaced up to its own closing tag, so its
+# position among the sections of <main> does not matter.
+_SECTION_START = '<section data-view="msf-times">'
+_SECTION_END = "</section>"
 # The engine loaded the newspaper fonts from Google; the editions now bring their own.
 _OLD_FONTS = re.compile(
     r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=Manufacturing\+Consent[^"]*">\n'
@@ -205,6 +191,23 @@ def replace_between(page: str, start: str, end: str, new: str) -> str:
     return head + new + end + tail
 
 
+def first_marker(page: str, candidates: tuple[str, ...]) -> str:
+    for marker in candidates:
+        if marker in page:
+            return marker
+    raise SystemExit(f"none of the markers found: {candidates!r}")
+
+
+def replace_section(page: str, new: str) -> str:
+    """Replaces the MSF Times section, from its opening tag to the first ``</section>`` after it
+    (the section holds no nested one), wherever it sits in <main>."""
+    if page.count(_SECTION_START) != 1:
+        raise SystemExit(f"marker not found once: {_SECTION_START!r}")
+    start = page.index(_SECTION_START)
+    end = page.index(_SECTION_END, start) + len(_SECTION_END)
+    return page[:start] + new + page[end:]
+
+
 def build_page(source: Path, out_dir: Path, editions: list[Edition]) -> None:
     page = source.read_text("utf-8")
     if "<title>" in page and page.rstrip().endswith("</body></html>"):
@@ -218,33 +221,22 @@ def build_page(source: Path, out_dir: Path, editions: list[Edition]) -> None:
     # The first of the busiest days, and the days without news.
     busiest = max(editions, key=lambda e: (e.total, -e.date.toordinal()))
     empty = [e for e in editions if e.total == 0]
-    totals = sorted(e.total for e in editions)
-    inside = sum(e.front_page.page_count > 1 for e in editions)
-    typical = (
-        f"Un día cualquiera trae {totals[len(totals) // 2]} noticias; el que más, {busiest.total}, "
-        + (
-            f"y {words(len(empty))} días del año no traen ninguna."
-            if empty
-            else "y todos los días traen alguna."
-        )
-    )
 
     page = _OLD_FONTS.sub("", page)
-    css_start = _CSS_START if _CSS_START in page else "/* H · MSF Times */"
     page = replace_between(
-        page, css_start, _CSS_END, (HERE / "tab.css").read_text("utf-8") + "\n"
-    )
-    js_start = _JS_START if _JS_START in page else _JS_NEW_START
-    page = replace_between(
-        page, js_start, _JS_END, (HERE / "tab.js").read_text("utf-8") + "\n"
-    )
-    page = replace_between(
-        page, _SUMMARY_START, _SUMMARY_END, SUMMARY.format(typical=typical)
+        page,
+        first_marker(page, _CSS_STARTS),
+        _CSS_END,
+        (HERE / "tab.css").read_text("utf-8") + "\n",
     )
     page = replace_between(
         page,
-        _SECTION_START,
-        _SECTION_END,
+        first_marker(page, _JS_STARTS),
+        _JS_END,
+        (HERE / "tab.js").read_text("utf-8") + "\n",
+    )
+    page = replace_section(
+        page,
         SECTION.format(
             busiest=(
                 f"{day_and_month(busiest.date)} ({busiest.total} noticias, "
@@ -255,34 +247,8 @@ def build_page(source: Path, out_dir: Path, editions: list[Edition]) -> None:
             else "29 de febrero",
         ),
     )
-    for old, new in EDITS:
-        new = new.format(
-            front=FRONT_PAGE_MAX,
-            inside=f"{words(inside)} días" if inside != 1 else "un día",
-        )
-        page, count = re.subn(old, new, page)
-        if count != 1 and new not in page:
-            raise SystemExit(f"text found {count} times: {old[:60]!r}")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / INDEX).write_text(page, "utf-8")
-
-
-_WORDS = (
-    "cero",
-    "un",
-    "dos",
-    "tres",
-    "cuatro",
-    "cinco",
-    "seis",
-    "siete",
-    "ocho",
-    "nueve",
-)
-
-
-def words(count: int) -> str:
-    return _WORDS[count] if count < len(_WORDS) else str(count)
 
 
 def update_local_copy(out_dir: Path, local: Path) -> None:

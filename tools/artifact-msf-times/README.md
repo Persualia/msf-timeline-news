@@ -1,4 +1,4 @@
-# "H · MSF Times" tab of the prototype artifact
+# "MSF Times" tab of the prototype artifact
 
 The tab shows the editions the backend renders: `build.py` runs the real use case and renderer
 (`GetEdition` + `JinjaFrontPageRenderer`) for every day of 2026 against the database of

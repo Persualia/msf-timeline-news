@@ -1,4 +1,4 @@
-/* ---------- H · MSF Times ---------- */
+/* ---------- MSF Times ---------- */
 /* Every edition is the HTML the backend renders (tools/artifact-msf-times/build.py), loaded by
    month and shown as it is in an iframe: nothing of the front page is computed here. This tab is
    the only UI of MSF Times (the Astro app has no page for it), in plain JS. */
