@@ -39,3 +39,6 @@ frontend/public/msf-times/
 
 # Generated MSF Times PDFs, one per day of the year (msf-times-MM-DD.pdf)
 msf-times-pdf/
+
+# n8n workflow: holds a private Gotenberg endpoint
+tools/n8n/
