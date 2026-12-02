@@ -20,7 +20,8 @@ database (Supabase) a full build takes about five minutes.
 It also refreshes the copy the frontend serves at the site root,
 <http://localhost:4321/#msf-times> (`astro dev`, and `dist/` after `astro build`):
 `frontend/public/index.html`, as a complete document (its own minimal skeleton), and
-`frontend/public/msf-times/`, replaced whole (both git-ignored). Nothing else in `frontend/public/`
+`frontend/public/msf-times/`, replaced whole (both committed: Vercel builds from git, so commit
+them after a rebuild). Nothing else in `frontend/public/`
 (favicons...) is touched, and an `index.html` that is not a copy of the prototype makes it stop.
 `--local-copy PATH` points it at another directory and `--no-local-copy` leaves it alone.
 

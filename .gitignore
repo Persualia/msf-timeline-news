@@ -33,10 +33,6 @@ frontend/blob-report/
 # Raw scraped data (≈3 GB; URLs via `make ingest-discover`, HTML via scripts/browserrun_download.py)
 noticias/*
 
-# Local copy of the prototype artifact, the site root (generated: tools/artifact-msf-times)
-frontend/public/index.html
-frontend/public/msf-times/
-
 # Generated MSF Times PDFs, one per day of the year (msf-times-MM-DD.pdf)
 msf-times-pdf/
 

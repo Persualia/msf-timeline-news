@@ -1,4 +1,6 @@
 # Installed by `make install`. Run on everything with: uv --directory backend run pre-commit run -a -c ../.pre-commit-config.yaml
+# The generated prototype (site root, tools/artifact-msf-times/build.py) is committed as built.
+exclude: ^frontend/public/(index\.html|msf-times/)
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
